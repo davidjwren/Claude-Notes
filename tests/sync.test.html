@@ -1,0 +1,103 @@
+<!doctype html><meta charset="utf-8"><title>Notes sync tests</title>
+<style>body{font:14px system-ui;margin:16px}iframe{width:49%;height:300px;border:1px solid #999}.PASS{color:#060}.FAIL{color:#b00;font-weight:600}pre{white-space:pre-wrap}</style>
+<h1>Notes sync tests</h1><p id="sum">Running…</p><pre id="log"></pre><div id="frames"></div>
+<script>
+// Two iframes of the built page are two devices, A and B, on one stand-in database. See build.py.
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const until = async (fn, what, ms = 8000) => { for (const t = Date.now(); Date.now() - t < ms; await sleep(50)) if (await fn()) return; throw new Error('timed out waiting for: ' + what); };
+const eq = (a, b, what) => { if (a !== b) throw new Error(what + ': expected ' + JSON.stringify(b) + ', got ' + JSON.stringify(a)); };
+const ok = (v, what) => { if (!v) throw new Error(what); };
+const bc = new BroadcastChannel('fake-db');
+const db = () => JSON.parse(localStorage.getItem('fake-db') || '{}');
+const body = id => (db()['bodies/' + id] || {}).text;
+const byTitle = re => Object.entries(db()).filter(([k, v]) => k.startsWith('notes/') && re.test(v.title || '')).map(([k]) => k.slice(6));
+async function device(name, hash = '') {
+  const old = document.getElementById(name); if (old) old.remove();
+  const f = document.createElement('iframe'); f.id = name; f.src = 'out/index.html?dev=' + name + hash; document.getElementById('frames').append(f);
+  await until(() => f.contentWindow.__t && f.contentWindow.__t.state().connected, name + ' to connect');
+  return f.contentWindow;
+}
+const seed = (id, title, text, tags = []) => { const t = '2026-11-24T10:00:00.000Z', s = db();
+  s['notes/' + id] = { title, tags, keywords: [], links: [], summary: '', source: 'manual', created: t, updated: t, summarised: null, words: 1, pinned: false };
+  s['bodies/' + id] = { text, updated: t }; localStorage.setItem('fake-db', JSON.stringify(s)); bc.postMessage(1); };
+const type = (w, text) => { w.__t.setMode('edit'); w.__t.$('body').value = text; w.__t.onEdit(); };   // unsaved typing
+const edit = async (w, text) => { type(w, text); await w.__t.flush(); w.__t.setMode('read'); };          // typed and saved
+const create = async (w, title, text) => { await w.__t.newNote(); w.__t.$('title').value = title; type(w, text); await w.__t.flush(); return w.__t.state().id; };
+const online = w => { w.__offline(false); w.dispatchEvent(new Event('online')); };
+
+const tests = {
+  async 'create on A appears on B'(A, B) {
+    const id = await create(A, 'Shopping', 'milk');
+    await until(() => B.__t.state().titles.includes('Shopping'), 'B to list the note');
+    await B.__t.openNote(id); eq(B.__t.state().body, 'milk', 'B body');
+    eq(A.__t.state().sync, 'Synced', 'A status');
+  },
+  async 'edit on A appears on B without action'(A, B) {
+    seed('n1', 'Plan', 'one'); await until(() => B.__t.state().titles.includes('Plan'), 'seed');
+    await A.__t.openNote('n1'); await B.__t.openNote('n1');
+    await edit(A, 'one\ntwo');
+    await until(() => B.__t.state().body === 'one\ntwo', 'B to show A’s edit');
+    eq(byTitle(/conflicted copy/).length, 0, 'conflicted copies');
+  },
+  async 'offline edit uploads on reconnect'(A, B) {
+    seed('n1', 'Plan', 'one'); await until(() => B.__t.state().titles.includes('Plan'), 'seed'); await B.__t.openNote('n1');
+    B.__offline(true); B.dispatchEvent(new Event('offline')); await edit(B, 'one\noffline line');
+    eq(body('n1'), 'one', 'database while B is offline'); ok(/^Offline/.test(B.__t.state().sync), 'B status says Offline, got: ' + B.__t.state().sync);
+    online(B);
+    await until(() => body('n1') === 'one\noffline line', 'B’s edit to upload');
+    await until(() => B.__t.state().sync === 'Synced', 'B status Synced'); eq(byTitle(/conflicted copy/).length, 0, 'conflicted copies');
+  },
+  async 'offline edit survives closing the page'(A, B) {
+    seed('n1', 'Plan', 'one'); await until(() => B.__t.state().titles.includes('Plan'), 'seed'); await B.__t.openNote('n1');
+    B.__offline(true); await edit(B, 'one\nwritten offline, then the app was closed');
+    B = await device('B');                                       // reopened later, online
+    await until(() => body('n1') === 'one\nwritten offline, then the app was closed', 'the queued edit to upload');
+  },
+  async 'simultaneous edits keep both versions and flag it'(A, B) {
+    seed('n1', 'Plan', 'one'); await until(() => B.__t.state().titles.includes('Plan'), 'seed');
+    await A.__t.openNote('n1'); await B.__t.openNote('n1');
+    type(B, 'one\nfrom B'); await edit(A, 'one\nfrom A'); await B.__t.flush();
+    eq(body('n1'), 'one\nfrom A', 'the note keeps the version saved first');
+    const copy = byTitle(/^Plan \(conflicted copy, /); eq(copy.length, 1, 'conflicted copies'); eq(body(copy[0]), 'one\nfrom B', 'copy holds B’s text');
+    const s = B.__t.state(); ok(s.conflict, 'B shows the conflict banner'); eq(s.body, 'one\nfrom A', 'B now shows the saved version');
+  },
+  async 'stale device ticking a task does not overwrite a newer list'(A, B) {
+    seed('todo', 'To-do', '- [ ] Alpha\n\n## Done\n- [x] Gamma · done 24 Nov 2026\n', ['To-do']); await until(() => B.__t.state().titles.includes('To-do'), 'seed');
+    await A.__t.openNote('todo'); await B.__t.openNote('todo');
+    B.__offline(true); await edit(A, '- [ ] Newer list\n- [ ] Another task\n');
+    B.__t.$('body').value = B.__t.tickTask(B.__t.state().body, 0, true, '29 Nov 2026'); B.__t.onEdit(); await B.__t.flush();
+    online(B);
+    await until(() => byTitle(/^To-do \(conflicted copy, /).length === 1, 'B’s version to be kept as a copy');
+    eq(body('todo'), '- [ ] Newer list\n- [ ] Another task\n', 'the newer list survives');
+    ok(body(byTitle(/conflicted copy/)[0]).includes('- [x] Alpha · done 29 Nov 2026'), 'the copy holds B’s tick');
+  },
+  async 'stale device catches up when it returns to the foreground'(A, B) {
+    seed('n1', 'Plan', 'one'); await until(() => B.__t.state().titles.includes('Plan'), 'seed'); await B.__t.openNote('n1');
+    B.__offline(true); await A.__t.openNote('n1'); await edit(A, 'newer');
+    eq(B.__t.state().body, 'one', 'B is stale while cut off');
+    B.__offline(false); await B.__t.resync();
+    eq(B.__t.state().body, 'newer', 'B after returning');
+  },
+  async 'a cached copy from an earlier visit never replaces the current text'(A, B) {
+    seed('n1', 'Plan', 'current text'); await until(() => B.__t.state().titles.includes('Plan'), 'seed');
+    B.__cachedFirst['bodies/n1'] = { text: 'old text from last week', updated: '2026-11-20T09:00:00.000Z' };
+    await B.__t.openNote('n1'); await sleep(300);
+    eq(B.__t.state().body, 'current text', 'B body');
+  },
+  async 'same title on two devices: two notes, neither lost, and a warning'(A, B) {
+    const a = await create(A, 'To-do', 'from A'); await until(() => B.__t.state().titles.includes('To-do'), 'B to list A’s note');
+    const b = await create(B, 'To-do', 'from B');
+    ok(a !== b, 'separate notes'); eq(body(a), 'from A', 'A’s note'); eq(body(b), 'from B', 'B’s note');
+    ok(/already called “To-do”/.test(B.__t.state().saved), 'B is warned, got: ' + B.__t.state().saved);
+  },
+};
+(async () => {
+  let fails = 0; const log = document.getElementById('log');
+  for (const [name, fn] of Object.entries(tests)) {
+    localStorage.clear();
+    try { await fn(await device('A'), await device('B')); log.innerHTML += '<span class="PASS">PASS</span> ' + name + '\n'; }
+    catch (e) { fails++; log.innerHTML += '<span class="FAIL">FAIL</span> ' + name + ' — ' + String(e.message).replace(/</g, '&lt;') + '\n'; }
+  }
+  document.getElementById('sum').textContent = fails ? fails + ' of ' + Object.keys(tests).length + ' FAILED' : 'All ' + Object.keys(tests).length + ' passed';
+})();
+</script>
