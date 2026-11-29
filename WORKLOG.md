@@ -1,5 +1,12 @@
 # Worklog
 
+## 2026-11-29: Research team portraits
+
+- Live page is version 89. The six agents in the Research team view show painted portraits in place of the SVG drawings. A cast entry may now carry `img`, the address of a square picture; `cast()` draws it over `art`, which still shows if the picture does not load. The L-space node keeps its drawing.
+- The pictures are six 512 px JPEGs stored as assets of the live page (`/_blob/<id>`), made on the home ComfyUI server. Files, prompts, seeds and asset ids: Google Drive, `Claude/2. Projects/Research Team/portraits/portraits.md`. `discworld-cast.js` beside it has the same `img` lines.
+- The repo page has no Research team view, so `page/claude-notes.html` is unchanged.
+- Not checked in a browser: the built-in browser is not signed in to claude.ai. Checked: the page script parses and `cast()` returns the image for all six.
+
 ## 2026-11-26: Owner's plugin reinstalled, three scheduled tasks
 
 - `personal/` (ignored by git) holds `build.py`, which builds `personal/notes.plugin`: the repo's `notes` skill with the owner's page link fixed in, plus the Vault import files taken from the previously installed copy. Uploaded on claude.ai → Plugins as "Notes" v0.2.0, replacing the 22 November upload. Rebuild and upload it again after any change to `plugin/skills/notes`.
