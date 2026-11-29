@@ -21,7 +21,7 @@ The page picks its layout from the width the screen reports to it in CSS pixels 
 - Three columns: folders, the notes list (it slides out when you choose a folder or search), and the note.
 - The notes list has its own hide button; a matching show button appears in the note bar.
 - The diagonal-arrows button hides both sidebars, widens the text and shows the note's folder path as a breadcrumb.
-- Drag and drop, right-click menus and keyboard shortcuts: `/` to search, Alt + ← and Alt + → for back and forward, Ctrl or Cmd + Enter to save a quick note, Esc to close dialogs.
+- Drag and drop, right-click menus and keyboard shortcuts: `/` to search, `N` for a new note, Alt + ← and Alt + → for back and forward, Ctrl or Cmd + Enter to save a quick note, Esc to close dialogs.
 
 ## Every width
 - The Chat panel sits beside the page on screens 1000px and wider, and covers it on narrower ones.

@@ -1,5 +1,14 @@
 # Worklog
 
+## 2026-11-29: Repo page aligned with the live page (design review fixes and the sync fix)
+
+- `page/claude-notes.html` and the plugin's copy now carry both of today's live changes: the design review fixes (live version 87) and the sync fix (live version 88, applied with `tests/apply_sync_fix.py`). The repo page differs from the live page only where it did before: the "Claude Notes" name, the generic prompts and placeholders, the GitHub section showing only once repository notes exist, and the Research team view, which is on the live page only.
+- Design review fixes: the plain-text edit box fills its column (it ran off a phone screen on a long line); Pin, Move to… and Delete at the end of the open note's Actions menu (`noteActs`); Delete has no confirmation and shows Undo for 10 seconds (`restore(id, true)` through the move bar); `N` starts a new note; Most recent marks the open note; "No backup yet" is not shown as an error; "Saved" is a status for screen readers, theme buttons carry `aria-pressed`, the graph canvas has a label, drop-downs and links take the page's focus ring; antialiased text, a press state on buttons, and dialogs, menus and the toast ease in (`@starting-style`).
+- The page's colours, button styles, type sizes and start page are the live page's own and were left alone. An earlier pass that restyled the old starter page is in `git stash` and is superseded.
+- Help notes (`basics.md`, `devices.md`) and both starter JSON files: Actions menu, Delete with Undo, the `N` shortcut, and "Another device" now describes the conflicted copy. README: the stale "task checkboxes are for display" line is gone. `dist/claude-notes.plugin` and `dist/notes.skill` rebuilt from `plugin/`.
+- Tests: `tests/sync.test.html`, 9 cases pass on the repo page; delete and Undo, the Actions menu and ticking checked by hand against a stand-in database.
+- Open: the Help notes in the live database still describe the old Delete confirmation and conflict buttons; not verified on real devices or with a screen reader; the Research team view is not in the repo.
+
 ## 2026-11-29: Sync fix for the Notes page
 - Root cause: the page saved whole notes without checking the saved version (last write wins), autosave ran over the conflict banner, a cached copy could replace fresh text, and listener errors were discarded.
 - Fix published to the live Notes artifact (version 88): check before save, keep both versions on a conflict ("conflicted copy"), sync status in the sidebar footer, re-read on return to foreground, offline drafts queued in the browser, sync log under `cn-synclog`.

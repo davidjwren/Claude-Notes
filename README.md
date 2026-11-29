@@ -188,7 +188,6 @@ The skill's [`editing-the-page.md`](plugin/skills/notes/references/editing-the-p
 - The page reads notes in batches of 1,000, so several thousand notes load a little more slowly.
 - Images inside notes are not shown; link cards use each site's own icon where the page is allowed to load it.
 - Deleting the artifact deletes every note. Download a copy, or set up the backup task.
-- Task checkboxes are for display; tick tasks by editing the text or asking Claude.
 
 ## Privacy and safety
 
