@@ -1,5 +1,15 @@
 # Worklog
 
+## 2026-11-29: Research team
+
+- Live page is version 85. New view **Research team** (sidebar, under Statistics; `openRes`, `renderRes`, `resFlow`): cards for the queue, topics in progress and topics filed; a flow diagram drawn by the page (left to right, or top to bottom under about 520px of room); a "Being processed" list beside it; flow rates and a pause switch, saved to `meta/research`; each agent's last run; recent changes to notes. It listens to the database only while open.
+- New records, all written by the scheduled tasks: `research/<id>`, `researchdocs/<id>.<kind>`, `agents/<name>`, `changes/<id>`, `checks/<noteId>`. `docs/research-team.md` has the flow, the records, the controls and the six prompts; the skill has a short `references/research-team.md` (status, flow rate, undo a change).
+- Owner's set-up: `meta/research` set (2 a run for each agent, 4 for Maintenance, queue cap 20, Gemini wait 2 days, `exclude: ["personal"]`). Drive folders under Claude/2. Projects/Research Team: Gemini Input, Gemini Output, Gemini Done. Five cloud scheduled tasks created (Europe/London): Manager 00:17, Claude researcher 01:11, Maintenance 04:12, Reviewer 21:07, Librarian 22:23.
+- Checked: the Manager task was fired once by hand with an empty queue and wrote `agents/manager`, so a fired session reaches the database. Nothing else has run end to end yet.
+- Open: (1) the tasks were created without connectors (`create_trigger` could not pass them), so the Manager and the Reviewer have no Google Drive until it is added to those two tasks on claude.ai; until then Gemini is marked skipped. (2) The Gemini scheduled action has to be created by hand in the Gemini app, and whether it can save into a Drive folder is untested. (3) The older local task `notes-research-queue` on DJWPC reads the same list and must be switched off. (4) The owner's plugin needs rebuilding and uploading (`personal/build.py`).
+- Two class names clashed with existing rules and were renamed before publishing: `.side` (the sidebars) and `.back` (hidden on the desktop).
+- Test: `pr.js` (kept outside the repo, as the others): 21 checks at 1440, 1000 and 390px with a stand-in database: counts, layouts, dashed return lines, labels inside their boxes, saving a rate keeps the other fields, pause, opening a filed note, and that Graph and Statistics close the view.
+
 ## 2026-11-26: Owner's plugin reinstalled, three scheduled tasks
 
 - `personal/` (ignored by git) holds `build.py`, which builds `personal/notes.plugin`: the repo's `notes` skill with the owner's page link fixed in, plus the Vault import files taken from the previously installed copy. Uploaded on claude.ai → Plugins as "Notes" v0.2.0, replacing the 22 November upload. Rebuild and upload it again after any change to `plugin/skills/notes`.

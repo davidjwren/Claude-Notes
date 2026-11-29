@@ -31,6 +31,7 @@ Scheduled tasks run in Claude on a timetable while you are away. Each is set up 
 - **GitHub sync**, nightly: refreshes the repository notes.
 - **Reminder digest**, morning and evening: sends a phone notification listing open to-do tasks.
 - **Research queue**, nightly: each open task in the to-do list named Research is a topic. Claude searches the web for up to five a night, writes a note of at most 500 words with its sources in the `Research` folder, ticks the task off with a link to the note, and adds any further questions as new tasks for another night.
+- **Research team**, nightly, in place of Research queue: a Manager briefs each topic, Claude and Gemini research it separately, a Reviewer combines and fact-checks the two, and a Librarian files the result as new notes or edits to existing ones. A Maintenance task checks each note about once a quarter. **Research team** in the sidebar shows the queue, where each topic is, and the flow rates ([[The research team in Claude Notes]]).
 - **Ideas**, nightly: looks over the notes you made or changed in the last 14 days, what you searched for and what you opened, and writes up to five ideas (recurring themes, links between folders, questions you keep asking), each with its own note in `Ideas`. They show on the start page.
 - **Web Saves**, nightly: runs only when you chose **Schedule for overnight** in the Web Saves folder, and writes a note saying what it did.
 

@@ -24,7 +24,7 @@ Needs the Artifact tool and the artifact database tool (`ArtifactData`, or the c
 
 ## Optional scheduled tasks
 
-Offer these only when asked or in the hand-over line. Each is a scheduled task created with the scheduled-task tools (`create_trigger`), with the page's URL filled into the prompt. The full prompts are in `references/scheduled-tasks.md`.
+Offer these only when asked or in the hand-over line. Each is a scheduled task created with the scheduled-task tools (`create_trigger`), with the page's URL filled into the prompt. The full prompts are in `references/scheduled-tasks.md`. The research team (several tasks working as a pipeline, with a view in the page) is set up from `references/research-team.md`; offer it in place of the Research queue task, never alongside it.
 
 | Task | When | What it does |
 |---|---|---|

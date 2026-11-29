@@ -81,6 +81,8 @@ Mirror the page: `set` `trash/<id>` `{index: <the index record without id>, body
 | `meta/websaves` | A request to tidy Web Saves overnight, written by the page: `{requested, actions, count}`; the task replaces it with `{lastRun, processed}` (web-saves.md) |
 | `meta/split` | A request to move a top-level folder to a second database (written by the page) |
 | `trash/<id>` | Recently deleted notes |
+| `meta/research` | The research team's settings: `{rates: {manager, claude, gemini, reviewer, librarian, maintenance}, paused, queueCap, geminiWaitDays, exclude, drive: {input, output, done}, updated}`. The page writes the rates; Claude sets the rest once |
+| `research/<id>`, `researchdocs/<id>.<kind>`, `agents/<name>`, `changes/<id>`, `checks/<noteId>` | The research team's topics, drafts, run records, change log and maintenance checks (research-team.md). Written by the team's scheduled tasks; read them to answer questions, and write them only when following research-team.md |
 
 ## Limits
 

@@ -56,6 +56,7 @@ The user may type these with or without `/notes`, in any wording. Take the obvio
 | cards <note> | Fill in link-card titles and descriptions (Link cards) |
 | sync github | `references/github-sync.md` |
 | change the notes page | Read `references/editing-the-page.md` |
+| research status / what is the research team doing / undo a research team change | `references/research-team.md` |
 | set up Claude Notes | Use the `notes-setup` skill |
 
 ## Encrypted notes
@@ -108,7 +109,7 @@ Each to-do list is an ordinary note in the `To-do` folder, so it shows on the pa
 - Showing a list: open tasks only, as a plain list, plus the count done in the last 7 days if any.
 - **Work email**: read `meta/prefs.workEmail`; if it is missing, ask the user for the address once and save it there. Email the task with the user's email connector (subject: the task name; body: the task line, its list and any due date). Only after the email is sent, tick the task with ` · sent to work email <date>` instead of ` · done <date>`. If no email tool is available or the email fails, leave the task open and say so.
 - Optional scheduled tasks (see the project README) can send reminder digests from these lists.
-- **Research queue**: the named list `todo-research` ("Research to-do") is the queue for the optional Research task; each open task is a topic. Add to it like any named list.
+- **Research queue**: the named list `todo-research` ("Research to-do") is the queue for the optional research team (or the older single Research task); each open task is a topic. Add to it like any named list. Lines the team has marked ` · queued <date>` or ` · unclear <date>` are its own bookkeeping: leave the first alone, and when the user rewrites an unclear task, drop that suffix.
 
 ## Capture
 

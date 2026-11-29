@@ -46,6 +46,8 @@ Send one PushNotification (status "proactive"), under 200 characters, one line, 
 
 ## Research queue (nightly)
 
+For a fuller pipeline (a manager, two researchers, a reviewer, a librarian and a maintenance check, with a dashboard in the page), see [research-team.md](research-team.md). Use that or this task, not both.
+
 Uses the to-do list named Research (id `todo-research`, title `Research to-do`) as the queue: each open task is a topic. Needs web search in scheduled runs.
 
 ```

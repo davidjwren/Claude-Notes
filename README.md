@@ -43,6 +43,7 @@ Claude Notes addresses two problems:
 - Search across titles, tags, keywords and the full text of every note.
 - **Graph view**: notes as dots, links as lines, folders as rings, coloured by top-level folder.
 - **Statistics**: a 12-month activity heatmap, notes this day, week and month, and an estimate of Claude use on the page.
+- **Research team**: for the optional research tasks, the queue, a flow diagram of how many topics are with each agent, the topics being processed, and the flow rates.
 
 **Claude, inside the page** (on your Claude subscription)
 - **Chat** about the open note: summarise, rewrite, find gaps, draft from it; insert the answer or save it as a new note.
@@ -166,6 +167,7 @@ Scheduled tasks run in Claude on a timetable while you are away. Ask Claude to s
 | GitHub sync | Nightly | Refreshes one note per GitHub repository |
 | Reminder digest | Morning and evening | Sends a phone notification with your open to-do tasks |
 | Research queue | Nightly | Researches up to five open tasks from the Research to-do list on the web and writes a sourced note for each |
+| Research team | Nightly, six tasks | A fuller pipeline in place of Research queue: a Manager briefs each topic, Claude and Gemini research it, a Reviewer fact-checks and combines, a Librarian files it into the notes, and Maintenance checks each note about once a quarter. See [docs/research-team.md](docs/research-team.md) |
 | Ideas | Nightly | Finds themes and connections in recent notes, searches and opened notes; up to five ideas show on the start page |
 | Web Saves | Nightly | Tidies the Web Saves folder when you chose "Schedule for overnight" on the page |
 
@@ -219,6 +221,7 @@ claude-notes/
 │   └── help/                      the same notes as markdown, for reading on GitHub
 └── docs/
     ├── scheduled-tasks.md         prompts for the optional scheduled tasks
+    ├── research-team.md           the research team: flow, records, controls and prompts
     └── screenshots/
 ```
 
