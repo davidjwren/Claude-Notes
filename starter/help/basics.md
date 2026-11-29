@@ -10,7 +10,7 @@ Everything you can do on the notes page, in one place. For how the page looks on
 - **View mode**: shows headings, bold and links formatted while you type, and is on unless you turn it off. The text underneath is still plain markdown.
 - **Tags and keywords**: in the editor they sit folded on one line under the title; click it to change them.
 - **Focus mode**: hides everything but the title and text, and fades the lines away from the cursor. Choose it from Tools, or press Ctrl or Cmd + Shift + F; Esc or Done leaves it.
-- **Another device**: if the note changes on another device while you are editing, a warning offers "Load theirs" or "Keep mine".
+- **Another device**: if the note changes on another device while you are editing, both versions are kept. The other device's version stays in the note, and yours is saved as a new note titled "… (conflicted copy, date time)". The sidebar footer shows whether this device's changes have been saved.
 
 ## Tags, folders and keywords
 - **Tags** are comma-separated; a slash makes a sub-folder, up to 4 levels: `Work/Projects/Alpha, Reading`. A note with several tags appears in several folders.
@@ -22,11 +22,11 @@ Everything you can do on the notes page, in one place. For how the page looks on
 - **Sections**: Folders, GitHub (once you have synced repositories), Most recent and Help open and close with the + and − on the right of each heading.
 
 ## Menus, moving and deleting
-- **Menus**: right-click a note or folder, or press and hold it on a touch screen.
+- **Menus**: right-click a note or folder, or press and hold it on a touch screen. Pin, Move to… and Delete for the open note are also at the end of its **Actions** menu.
 - **Notes**: Pin, Move to… (pick or type a folder) and Delete.
 - **Folders**: Pin folder, Rename… and Move to…. Renaming or moving a folder retags every note under it, after a confirmation, with Undo for 10 seconds.
 - **Drag and drop** (mouse or trackpad): drop a note on a folder to move it there; hold Option or Alt to add the tag and keep the others. Drop a folder on another folder to nest it.
-- **Delete** moves a note to Recently deleted (sidebar footer) for 30 days, where you can restore it.
+- **Delete** moves a note to Recently deleted (sidebar footer) for 30 days, where you can restore it. **Undo** shows for 10 seconds.
 
 ## Finding notes
 - **Search** (or press `/`): every word must match. It looks at titles, tags, keywords and summaries straight away, then at note text.
