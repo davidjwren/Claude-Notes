@@ -14,12 +14,14 @@ The research team is an optional set of scheduled tasks that researches the topi
 
 | Part | Shows |
 |---|---|
-| Cards | Tasks waiting on the to-do list, topics with the team, and topics filed so far |
-| Flow | One box for each agent, with the number waiting for it |
-| Being processed | Each topic, who has it, and for how long |
-| Flow rate | How many topics each agent takes in a run; 0 pauses an agent, and one switch pauses them all |
-| Agents | Each agent's last run; one that failed or is overdue is marked |
+| Figures | Tasks waiting on the to-do list, topics with the team, topics filed so far, and how many things need you |
+| Needs you | Tasks the Manager could not understand, topics that stopped, and any agent that failed or has not run for two days. Shown only when there is something |
+| The team | A map with each agent and the number waiting for it. Dashed lines are work returning to the to-do list |
+| Topics | A board with a column for each stage: To-do, Research, Review, Filing, Filed, and Stopped when a topic has failed |
+| Agents and flow rate | A card for each agent: its state, what it takes next, its last run, and how many topics it takes in a run. 0 pauses an agent, and one switch pauses them all |
 | Recent changes | Every note the team created or edited; click one to open it |
+
+The page can show the agents as a cast of characters (a name, a place and a picture for each). That changes what you see only: the to-do list, the scheduled tasks and the records keep the role names.
 
 ## Safeguards
 

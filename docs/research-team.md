@@ -1,6 +1,8 @@
 # Research team
 
-A team of scheduled tasks that researches the topics on the Research to-do list, files the results into the notes, and keeps existing notes current. Five agents are Claude scheduled tasks; one is a scheduled action in the Gemini app, which exchanges files with Claude through three Google Drive folders. The page shows the team under **Research team** in the sidebar.
+A team of scheduled tasks that researches the topics on the Research to-do list, files the results into the notes, and keeps existing notes current. Five agents are Claude scheduled tasks; one is a scheduled action in the Gemini app, which exchanges files with Claude through three Google Drive folders. The page shows the team under **Research team** in the sidebar. That view has the figures, a Needs you panel, a map of the agents with what waits for each, a board of the topics by stage, a card for each agent with its flow rate, and the recent changes to notes.
+
+The page can present the agents as a cast: `R_CAST` in the page gives an agent a name, a place, a picture and a few lines to say. It is `null` in this repository, so agents show under their role names with an icon. A cast changes the display only; records, prompts and task names keep the role names.
 
 It replaces the older single "Research queue" task in `scheduled-tasks.md`. Run one or the other, not both: they read the same to-do list.
 

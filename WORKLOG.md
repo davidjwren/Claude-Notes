@@ -1,5 +1,12 @@
 # Worklog
 
+## 2026-11-29 (later): Research team view redrawn, with a cast
+
+- Live page is version 86. The view now reads: figures; **Needs you** (unclear tasks, stopped topics, agents that failed or are two days overdue); **The team**, a map (`resMap`) with each agent, a count badge and a spoken tag; **Topics**, a board by stage (`.rb`, short keys `R-XXXX` from the topic id); **Agents and flow rate**, a card for each agent holding its rate input (the old rate grid and Agents table are gone); recent changes. Ideas taken from chaitanyagiri/munder-difflin (agent cards, task board, an "ask me" panel, agents at places); no code or art copied.
+- Cast: `R_CAST` (null in the repo) maps an agent to `{name, place, art, say, line}`, plus `paper` and `backdrop`. Art is svg in a 48 box using the `.rart` classes; with `paper` set the classes take fixed colours, so pictures look the same in dark mode.
+- Live page only: a Discworld cast (Vetinari, Hex, Tiffany Aching, Ponder Stibbons, the Librarian, Rincewind; L-space for the filed count). Original drawings. A copy of the cast block is in Drive, Claude/2. Projects/Research Team/discworld-cast.js: put it in place of `const R_CAST = null;` when publishing the repo page to the owner's artifact.
+- Test: `pr.js`, 29 checks, run with and without the cast: also that map labels stay inside the drawing, no two agents overlap, and map text is 8.5px or more on screen.
+
 ## 2026-11-29: Research team
 
 - Live page is version 85. New view **Research team** (sidebar, under Statistics; `openRes`, `renderRes`, `resFlow`): cards for the queue, topics in progress and topics filed; a flow diagram drawn by the page (left to right, or top to bottom under about 520px of room); a "Being processed" list beside it; flow rates and a pause switch, saved to `meta/research`; each agent's last run; recent changes to notes. It listens to the database only while open.

@@ -43,7 +43,7 @@ Claude Notes addresses two problems:
 - Search across titles, tags, keywords and the full text of every note.
 - **Graph view**: notes as dots, links as lines, folders as rings, coloured by top-level folder.
 - **Statistics**: a 12-month activity heatmap, notes this day, week and month, and an estimate of Claude use on the page.
-- **Research team**: for the optional research tasks, the queue, a flow diagram of how many topics are with each agent, the topics being processed, and the flow rates.
+- **Research team**: for the optional research tasks, the queue, a map of the agents with what waits for each, a board of the topics by stage, anything that needs you, and the flow rates.
 
 **Claude, inside the page** (on your Claude subscription)
 - **Chat** about the open note: summarise, rewrite, find gaps, draft from it; insert the answer or save it as a new note.

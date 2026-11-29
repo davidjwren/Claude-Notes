@@ -444,23 +444,36 @@ select{appearance:none;-webkit-appearance:none;padding-right:26px!important;back
 .rtrack{stroke:var(--b2e);opacity:.45}.rfill{stroke:var(--acc)}
 .fc{padding:8px 0;border-bottom:1px solid var(--rule);font-size:calc(14px + var(--fd))}.fc small{color:var(--quiet)}
 .vd{display:inline-block;margin-right:6px;padding:0 8px;border:1px solid var(--edge);border-radius:999px;font-size:.85em;font-weight:600}.vd.bad{border-color:var(--bad);color:var(--bad)}
-/* Research team: the flow of topics through the scheduled agents, drawn from the page's own tokens */
+/* Research team: the agents, what waits for each and the topics by stage, drawn from the page's own tokens */
 #resbtn{background:transparent;border-color:transparent}#resbtn:hover:not(.on){background:var(--panel)}#resbtn.on{background:var(--sel);font-weight:600}
-.rcols{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;max-width:1100px;margin:0 0 30px}.rcols.two{grid-template-columns:minmax(0,1fr) 300px}
-.rcols h3{margin:0 0 8px;font-size:calc(16px + var(--fd));color:var(--acc)}.rcols h4{margin:18px 0 6px;font-size:calc(13px + var(--fd));font-weight:600;color:var(--sys)}
-.rflow{display:block;width:100%;max-width:760px;height:auto;font-family:var(--font)}.rflow.tall{max-width:360px}
-.rflow .nb{fill:var(--side);stroke:var(--edge);stroke-width:1}.rflow .nb.hot{stroke:var(--acc);stroke-width:1.8}.rflow .nb.end{fill:var(--sel)}
-.rflow text{text-anchor:middle}.rflow .nn{fill:var(--ink);font-size:11.5px;font-weight:600}.rflow .nc{fill:var(--acc);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.rflow .ns{fill:var(--quiet);font-size:10px}
-.rflow .ar{stroke:var(--quiet);stroke-width:1.3;fill:none}.rflow .ar.ret{stroke-dasharray:4 4}.rflow .ah{fill:var(--quiet)}
-.raside{padding:14px 16px;border:1px solid var(--rule);border-radius:10px;background:var(--side)}
-.rlist{list-style:none;margin:0;padding:0}.rlist li{padding:8px 0;border-top:1px solid var(--rule)}.rlist li:first-child{border-top:0;padding-top:0}
-.rlist .t{display:block;font-weight:600;overflow-wrap:anywhere}.rlist .m{display:block;font-size:calc(12.5px + var(--fd));color:var(--sys)}
-.rlist button{display:block;width:100%;padding:0;border:0;background:none;color:var(--ink);text-align:left}.rlist button:hover .t{color:var(--acc)}
-.rrates{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 16px;max-width:760px;margin:0 0 12px}
-.rrate{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:calc(13.5px + var(--fd))}
 #resbody .cards{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.rart .fi{fill:var(--ink)}.rart .fa{fill:var(--acc)}.rart .fs{fill:var(--sys)}.rart .fb{fill:var(--bg)}.rart .fp{fill:var(--panel)}.rart .fq{fill:var(--quiet)}
+.rart :is(.li,.lb,.lq,.la){fill:none;stroke-linecap:round;stroke-linejoin:round}.rart .li{stroke:var(--ink)}.rart .lb{stroke:var(--bg)}.rart .lq{stroke:var(--quiet)}.rart .la{stroke:var(--acc)}
+.rart.fixed .fa{fill:#a8322a}.rart.fixed .fs{fill:#2f6079}.rart.fixed .la{stroke:#a8322a}.rart.fixed .fi{fill:#2b2726}.rart.fixed .fb{fill:#fbf7ef}.rart.fixed .fp{fill:#ded3c0}.rart.fixed .fq{fill:#857a70}.rart.fixed .li{stroke:#2b2726}.rart.fixed .lb{stroke:#fbf7ef}.rart.fixed .lq{stroke:#857a70}
+.rart .rico{fill:none;stroke:var(--quiet);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rflow{display:block;width:100%;max-width:800px;height:auto;font-family:var(--font)}.rflow.tall{max-width:360px}
+.rflow .nb{fill:var(--side);stroke:var(--edge);stroke-width:1}.rflow .nb.hot{stroke:var(--acc);stroke-width:2.2}.rflow .nb.bad{stroke:var(--bad);stroke-width:2.2}.rflow .nb.end{fill:var(--sel)}
+.rflow text{text-anchor:middle}.rflow .nn{fill:var(--ink);font-size:11.5px;font-weight:600}.rflow .ns{fill:var(--quiet);font-size:10px}
+.rflow .bd{fill:var(--bg);stroke:var(--edge);stroke-width:1}.rflow .bd.hot{fill:var(--acc);stroke:var(--acc)}.rflow .bt{fill:var(--ink);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}.rflow .bt.hot{fill:var(--bg)}
+.rflow .sy{fill:var(--bg);stroke:var(--acc);stroke-width:1}.rflow .sy.bad{stroke:var(--bad)}.rflow .st{fill:var(--ink);font-size:10px;font-style:italic}
+.rflow .ar{stroke:var(--quiet);stroke-width:1.3;fill:none}.rflow .ar.ret{stroke-dasharray:4 4}.rflow .ah{fill:var(--quiet)}.rbackdrop{opacity:.55}
+.rneed{max-width:760px;padding:14px 16px;border:1px solid var(--bad);border-radius:10px}.rneed h3{color:var(--bad)}
+.rlist{list-style:none;margin:0;padding:0}.rlist li{padding:8px 0;border-top:1px solid var(--rule)}.rlist li:first-child{border-top:0;padding-top:0}
+.rlist .t,.rbcol .t{display:block;font-weight:600;overflow-wrap:anywhere}.rlist .m,.rbcol .m{display:block;font-size:calc(12.5px + var(--fd));color:var(--sys)}
+.rlist button,.rbcol button{display:block;width:100%;padding:0;border:0;background:none;color:var(--ink);text-align:left}:is(.rlist,.rbcol) button:hover .t{color:var(--acc)}
+.rb{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;padding-bottom:8px}
+.rbcol{flex:1 0 168px;min-width:168px;max-width:260px;padding:10px;border:1px solid var(--rule);border-top:3px solid var(--sys);border-radius:8px;background:var(--side)}.rbcol.done{border-top-color:var(--acc)}.rbcol.stop{border-top-color:var(--bad)}
+.rbcol h4{margin:0;font-size:calc(14px + var(--fd));color:var(--ink)}.rbcol h4 small{font-weight:400;color:var(--quiet);font-variant-numeric:tabular-nums}.rbcol .who{margin:0 0 8px;font-size:calc(12px + var(--fd));color:var(--sys)}
+.rbcol ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.rbcol li{padding:8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);font-size:calc(13.5px + var(--fd))}.rbcol li.none{border-style:dashed;background:none;color:var(--quiet);font-size:calc(12.5px + var(--fd))}
+.rbcol .k{display:block;font-size:calc(11px + var(--fd));letter-spacing:.04em;color:var(--quiet);font-variant-numeric:tabular-nums}.rbcol .t{font-weight:500}
+.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;max-width:1100px}
+.rcard{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px;border:1px solid var(--rule);border-radius:10px;background:var(--side)}.rcard.failed{border-color:var(--bad)}
+.rport{width:52px;height:52px;border-radius:50%;background:var(--bg);border:1px solid var(--edge)}.rcard.busy .rport{border:2px solid var(--acc)}
+.rc-h b{display:block;line-height:1.25}.rc-h span{display:block;font-size:calc(12.5px + var(--fd));color:var(--sys)}
+.rchip{padding:1px 9px;border:1px solid var(--edge);border-radius:999px;font-size:calc(12px + var(--fd));white-space:nowrap}.rchip.busy{border-color:var(--acc);background:var(--acc);color:var(--bg)}.rchip.failed{border-color:var(--bad);color:var(--bad)}.rchip.paused{color:var(--quiet)}
+.rc-b{grid-column:1/-1;font-size:calc(13px + var(--fd))}.rc-b p{margin:0 0 4px;overflow-wrap:anywhere}.rc-line{font-style:italic;color:var(--ink)}.rc-run{color:var(--quiet)}
+.rcard .rrate{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid var(--rule);font-size:calc(13px + var(--fd));color:var(--sys)}
 .rrate input,.rnum{width:64px;height:36px;padding:0 8px;border:1px solid var(--edge);border-radius:8px;background:var(--bg);font-size:calc(16px + var(--fd));font-variant-numeric:tabular-nums}
-.stable td{padding:3px 18px 3px 0;vertical-align:top}
 </style>
 </head>
 <body>
@@ -2938,71 +2951,106 @@ function renderStats() {
    Scheduled Claude tasks, and one in Gemini, work through the Research to-do list (docs/research-team.md has the prompts and the records).
    research/<id> is one topic and the stage it has reached; agents/<name> is each agent's last run; changes/<id> is each note the team created or edited;
    checks/<noteId> is when Maintenance last checked a note; meta/research holds the flow rates. The page reads these and writes only meta/research.
+   The view: figures, what needs the user, a map of the agents with what waits for each, a board of the topics by stage, a card for each agent, recent changes.
    shortcut: the newest 1,000 topics are read, and Processed takes the larger of those filed and the Librarian's own running total */
-const R_AGENTS = [['manager', 'Manager'], ['claude', 'Claude researcher'], ['gemini', 'Gemini researcher'], ['reviewer', 'Reviewer'], ['librarian', 'Librarian'], ['maintenance', 'Maintenance']];
+const R_AGENTS = ['manager', 'claude', 'gemini', 'reviewer', 'librarian', 'maintenance'];
+const R_ROLE = { manager: ['Manager', 'list'], claude: ['Claude researcher', 'search'], gemini: ['Gemini researcher', 'globe'], reviewer: ['Reviewer', 'check'], librarian: ['Librarian', 'notes'], maintenance: ['Maintenance', 'refresh'], library: ['Notes library', 'folder'] };
+/* The cast: how each agent is shown. R_CAST may give an agent a character, {name, place, art, say: {busy, failed}, line: {idle, busy, failed, paused}}, and the map
+   a backdrop(tall). art is svg drawn in a 48 by 48 box with the .rart classes (fi fa fs fb fp fq fill with ink, accent, system, page, panel and quiet; li lb lq
+   stroke). paper, a colour, gives every picture the same ground in light and dark mode, and the ink, page, panel and quiet classes fixed colours to suit it. Only the names and pictures change: records, prompts and task names keep the role names. Without a cast each agent shows under its role with an icon. */
+const R_CAST = null;
+const cast = k => { const c = (R_CAST && R_CAST[k]) || {}; return { name: c.name || R_ROLE[k][0], role: c.name ? R_ROLE[k][0] : '', place: c.place || '', say: c.say || {}, line: c.line || {},
+  art: c.art || `<g class="rico" transform="translate(12 12)">${ICONS[R_ROLE[k][1]]}</g>` }; };
 const R_DEF = { rates: { manager: 2, claude: 2, gemini: 2, reviewer: 2, librarian: 2, maintenance: 4 }, paused: false, queueCap: 20, geminiWaitDays: 2 };
 const R_SKIP = ['help', 'ideas', 'web saves', 'mind maps', 'to-do'];
-let resOpen = false, resUnsubs = [], resTopics = [], resCfg = null, resRuns = new Map(), resChanges = [], resChecks = [], resQueue = null, resStale = false, resLay = '';
+let resOpen = false, resUnsubs = [], resTopics = [], resCfg = null, resRuns = new Map(), resChanges = [], resChecks = [], resTasks = null, resStale = false, resLay = '';
 const rcfg = () => { const c = resCfg || {}; return { ...R_DEF, ...c, rates: { ...R_DEF.rates, ...(c.rates || {}) } }; };
-// Open tasks on the Research to-do list: the lines above "## Done" the Manager has yet to take (one it marked unclear waits for the user)
-const openTasks = t => { const L = String(t || '').split('\n'), d = L.findIndex(l => l.trim().toLowerCase() === '## done'); return (d < 0 ? L : L.slice(0, d)).filter(l => /^\s*[-*+]\s+\[ \]\s+\S/.test(l) && !/ · unclear /.test(l)).length; };
+// The Research to-do list's open tasks, the lines above "## Done": those the Manager has yet to take, and those it marked unclear, which wait for the user
+const openTasks = t => { const L = String(t || '').split('\n'), d = L.findIndex(l => l.trim().toLowerCase() === '## done'), all = (d < 0 ? L : L.slice(0, d)).map(l => (l.match(/^\s*[-*+]\s+\[ \]\s+(\S.*)$/) || [])[1]).filter(Boolean);
+  return { open: all.filter(x => !/ · unclear /.test(x)), unclear: all.filter(x => / · unclear /.test(x)).map(x => x.replace(/ · unclear .*$/, '')) }; };
 // The notes Maintenance checks: the same rule as its prompt
 const resEligible = () => { const skip = [...R_SKIP, ...((resCfg && Array.isArray(resCfg.exclude) && resCfg.exclude) || [])]; return notes.filter(n => !n.enc && !['github', 'ideas', 'mindmap'].includes(n.source) && !String(n.id).startsWith('todo') && (n.words || 0) >= 80 && !(n.tags || []).some(t => skip.includes(tagKey(t).split('/')[0]))); }; // meta/research.exclude: top-level folders the team leaves alone
 const gemWait = t => !!t.gemini && t.gemini.status === 'pending';
 const ageOf = d => { const n = Math.floor((Date.now() - Date.parse(d)) / DAY); return !(n > 0) ? 'today' : n === 1 ? '1 day' : n + ' days'; };
-function resLayout() { const W = $('resbody').clientWidth, side = W >= 860; return (side ? 'side' : '') + ((side ? W - 364 : W - 40) < 520 ? ' tall' : ''); }
-/* The flow diagram: one box for each agent with the number of topics waiting for it, left to right, or top to bottom where the page is narrow.
-   Dashed lines are the two ways work returns to the to-do list: the Reviewer's new topics and Maintenance's larger changes. */
-function resFlow(c, tall) {
-  const w = tall ? 132 : 112, h = 66, W = tall ? 340 : 680, H = tall ? 572 : 246;
-  const P = tall ? { manager: [104, 6], claude: [22, 104], gemini: [186, 104], reviewer: [104, 202], librarian: [104, 300], library: [104, 398], maintenance: [104, 496] }
-    : { manager: [4, 52], claude: [146, 6], gemini: [146, 98], reviewer: [288, 52], librarian: [430, 52], library: [564, 52], maintenance: [430, 170] };
-  const edge = (a, b) => tall ? `M${P[a][0] + w / 2},${P[a][1] + h} L${P[b][0] + w / 2},${P[b][1] - 2}` : `M${P[a][0] + w},${P[a][1] + h / 2} L${P[b][0] - 2},${P[b][1] + h / 2}`;
+const resLayout = () => $('resbody').clientWidth - 40 < 600 ? 'tall' : 'wide';
+const rkey = t => 'R-' + String(t.id || '').slice(-4).toUpperCase();
+const R_PAPER = (R_CAST && R_CAST.paper) || '', rartCls = 'rart' + (R_PAPER ? ' fixed' : '');
+const rport = k => `<svg class="rport" viewBox="0 0 48 48" aria-hidden="true"${R_PAPER ? ` style="background:${R_PAPER}"` : ''}><g class="${rartCls}">${cast(k).art}</g></svg>`;
+/* The map: each agent at its place with the number waiting for it, left to right, or top to bottom where the page is narrow. Under an agent's name a small
+   tag carries what its character says while it has work or has failed. Dashed lines are the two ways work returns to the to-do list. */
+function resMap(nodes, tall) {
+  const W = tall ? 340 : 720, H = tall ? 830 : 350, r = 28;
+  const P = tall ? { manager: [170, 44], claude: [90, 184], gemini: [250, 184], reviewer: [170, 324], librarian: [170, 464], library: [170, 604], maintenance: [170, 744] }
+    : { manager: [70, 110], claude: [220, 44], gemini: [220, 176], reviewer: [380, 110], librarian: [540, 110], library: [670, 110], maintenance: [540, 270] };
+  const edge = (a, b) => { const [ax, ay] = P[a], [bx, by] = P[b]; if (tall) return `M${ax},${ay + 82} L${bx},${by - r - 6}`; const dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy); return `M${(ax + dx / d * (r + 4)).toFixed(1)},${(ay + dy / d * (r + 4)).toFixed(1)} L${(bx - dx / d * (r + 6)).toFixed(1)},${(by - dy / d * (r + 6)).toFixed(1)}`; };
   const fwd = [['manager', 'claude'], ['manager', 'gemini'], ['claude', 'reviewer'], ['gemini', 'reviewer'], ['reviewer', 'librarian'], ['librarian', 'library']].map(([a, b]) => edge(a, b));
-  fwd.push(tall ? edge('library', 'maintenance') : `M620,118 V203 H544`);
-  const back = tall ? [`M104,529 H10 V39 H102`, `M104,235 H10`] : [`M430,203 H60 V120`, `M344,118 V203`];
-  const node = ([k, name, n, sub, tip, cls]) => { const [x, y] = P[k], cx = x + w / 2; return `<g data-tip="${esc(tip)}"><rect class="nb${cls ? ' ' + cls : ''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"></rect><text class="nn" x="${cx}" y="${y + 17}">${esc(name)}</text><text class="nc" x="${cx}" y="${y + 42}">${esc(n)}</text><text class="ns" x="${cx}" y="${y + 58}">${esc(sub)}</text></g>`; };
-  return `<svg class="rflow${tall ? ' tall' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.map(x => `${x[1]}: ${x[2]}`).join('. '))}"><defs><marker id="rah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8z"></path></marker></defs>` +
-    fwd.map(d => `<path class="ar" d="${d}" marker-end="url(#rah)"></path>`).join('') + `<path class="ar ret" d="${back[0]}" marker-end="url(#rah)"></path><path class="ar ret" d="${back[1]}"></path>` + c.map(node).join('') + '</svg>';
+  fwd.push(tall ? edge('library', 'maintenance') : 'M670,192 V270 H576');
+  const back = tall ? ['M136,744 H14 V44 H134', 'M136,324 H14'] : ['M504,270 H70 V193', 'M380,192 V270'];
+  const node = ({ k, n, tip, state }) => {
+    const [x, y] = P[k], c = cast(k), say = c.say[state] || '', hot = state === 'busy', bad = state === 'failed', bw = Math.max(20, String(n).length * 7 + 8), pw = say.length * 5.7 + 16;
+    return `<g data-tip="${esc(tip)}"><circle class="nb${hot ? ' hot' : bad ? ' bad' : ''}${k === 'library' ? ' end' : ''}" cx="${x}" cy="${y}" r="${r}"></circle>${R_PAPER ? `<circle cx="${x}" cy="${y}" r="24.5" fill="${R_PAPER}"></circle>` : ''}<svg x="${x - 24}" y="${y - 24}" width="48" height="48" viewBox="0 0 48 48"><g class="${rartCls}" clip-path="url(#rclip)">${c.art}</g></svg>` +
+      `<rect class="bd${hot ? ' hot' : ''}" x="${x + 26 - bw / 2}" y="${y - 33}" width="${bw}" height="18" rx="9"></rect><text class="bt${hot ? ' hot' : ''}" x="${x + 26}" y="${y - 20}">${esc(n)}</text>` +
+      `<text class="nn" x="${x}" y="${y + 44}">${esc(c.name)}</text>${c.place ? `<text class="ns" x="${x}" y="${y + 57}">${esc(c.place)}</text>` : ''}` +
+      (say ? `<rect class="sy${bad ? ' bad' : ''}" x="${(x - pw / 2).toFixed(1)}" y="${y + 63}" width="${pw.toFixed(1)}" height="16" rx="8"></rect><text class="st" x="${x}" y="${y + 74.5}">${esc(say)}</text>` : '') + '</g>';
+  };
+  return `<svg class="rflow${tall ? ' tall' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(nodes.map(x => `${cast(x.k).name}: ${x.n}`).join('. '))}"><defs><marker id="rah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8z"></path></marker><clipPath id="rclip"><circle cx="24" cy="24" r="24"></circle></clipPath></defs>` +
+    (R_CAST && R_CAST.backdrop ? `<g class="rart rbackdrop">${R_CAST.backdrop(tall)}</g>` : '') +
+    fwd.map(d => `<path class="ar" d="${d}" marker-end="url(#rah)"></path>`).join('') + `<path class="ar ret" d="${back[0]}" marker-end="url(#rah)"></path><path class="ar ret" d="${back[1]}"></path>` + nodes.map(node).join('') + '</svg>';
 }
 function renderRes() {
   if (!resOpen) return;
   const box = $('resbody'), act = document.activeElement;
   if (act && box.contains(act) && act.type === 'number') { resStale = true; return; } // a number being typed is not redrawn under the cursor
   resStale = false; resLay = resLayout();
-  const cfg = rcfg(), R = cfg.rates, T = resTopics, by = s => T.filter(t => t.stage === s), per = k => cfg.paused ? 'paused' : R[k] > 0 ? `${R[k]} a run` : 'paused';
-  const briefed = by('briefed'), researched = by('researched'), reviewed = by('reviewed'), failed = by('failed'), filed = by('filed');
-  const total = Math.max(filed.length, Number((resRuns.get('librarian') || {}).total) || 0), q = resQueue == null ? '–' : resQueue;
-  const gem = T.filter(t => (t.stage === 'briefed' || t.stage === 'researched') && gemWait(t)).length, held = researched.filter(gemWait).length;
-  const active = [...briefed, ...researched, ...reviewed, ...failed].sort((a, b) => String(a.created || '').localeCompare(String(b.created || '')));
+  const cfg = rcfg(), R = cfg.rates, T = resTopics, old = (a, b) => String(a.created || '').localeCompare(String(b.created || '')), by = s => T.filter(t => t.stage === s).sort(old);
+  const briefed = by('briefed'), researched = by('researched'), reviewed = by('reviewed'), failed = by('failed'), filed = by('filed').sort((a, b) => String(b.updated || '').localeCompare(String(a.updated || '')));
+  const tasks = resTasks || { open: [], unclear: [] }, q = resTasks ? tasks.open.length : '–', total = Math.max(filed.length, Number((resRuns.get('librarian') || {}).total) || 0);
+  const gem = [...briefed, ...researched].filter(gemWait), held = researched.filter(gemWait).length, active = briefed.length + researched.length + reviewed.length;
   const elig = resEligible(), ids = new Set(elig.map(n => n.id)), cut = new Date(Date.now() - 90 * DAY).toISOString(), checked = resChecks.filter(c => ids.has(c.id) && String(c.checked || '') >= cut).length;
-  const flow = [['manager', 'Manager', q, per('manager'), `${q} open on the Research to-do list, waiting for the Manager`, resQueue ? 'hot' : ''],
-    ['claude', 'Claude researcher', briefed.length, per('claude'), `${briefed.length} briefed, waiting for the Claude researcher`, briefed.length ? 'hot' : ''],
-    ['gemini', 'Gemini researcher', gem, cfg.paused || !R.gemini ? 'paused' : `${R.gemini} a day`, `${gem} briefs in the Gemini Input folder with no result back yet`, gem ? 'hot' : ''],
-    ['reviewer', 'Reviewer', researched.length, held ? `${held} waiting for Gemini` : per('reviewer'), `${researched.length} researched, waiting for the Reviewer${held ? `; ${held} of them still wait for Gemini’s result` : ''}`, researched.length ? 'hot' : ''],
-    ['librarian', 'Librarian', reviewed.length, per('librarian'), `${reviewed.length} reviewed, waiting for the Librarian`, reviewed.length ? 'hot' : ''],
-    ['library', 'Notes library', total, 'topics filed', `${total} topics filed into your notes so far`, 'end'],
-    ['maintenance', 'Maintenance', checked, `of ${elig.length} in 90 days`, `${checked} of ${elig.length} notes checked in the last 90 days`, '']];
-  const where = t => t.stage === 'failed' ? 'Needs attention' + (t.error ? ': ' + t.error : '') : t.stage === 'reviewed' ? 'With the Librarian' : t.stage === 'researched' ? 'With the Reviewer' + (gemWait(t) ? ', waiting for Gemini' : '') : 'With the Claude researcher' + (gemWait(t) ? ' and Gemini' : '');
-  const card = (h, v, sub, bad) => `<div class="card"><h4>${h}</h4><div class="big${bad ? ' bad' : ''}">${v}</div><div class="sub">${sub}</div></div>`;
-  const noteBtn = (id, t, m) => { const ok = id && indexOf(id); return `<li>${ok ? `<button type="button" data-open="${esc(id)}">` : ''}<span class="t">${esc(t)}</span><span class="m">${esc(m)}</span>${ok ? '</button>' : ''}</li>`; };
-  const done = filed.slice().sort((a, b) => String(b.updated || '').localeCompare(String(a.updated || ''))).slice(0, 5);
-  const through = cfg.paused ? 0 : Math.min(R.manager, R.claude, R.reviewer, R.librarian), cycle = !cfg.paused && R.maintenance > 0 ? Math.ceil(elig.length / R.maintenance) : 0, dis = readOnly ? ' disabled' : '';
-  const stale = (k, r) => !cfg.paused && R[k] > 0 && k !== 'gemini' && r && r.lastRun && Date.now() - Date.parse(r.lastRun) > 2 * DAY;
+  // What each agent holds, and the state its card and its place on the map show: paused, failed (or overdue), busy or idle
+  const holds = { manager: tasks.open, claude: briefed.map(t => t.topic), gemini: gem.map(t => t.topic), reviewer: researched.map(t => t.topic), librarian: reviewed.map(t => t.topic), maintenance: [] };
+  const state = k => { const r = resRuns.get(k), late = k !== 'gemini' && r && r.lastRun && Date.now() - Date.parse(r.lastRun) > 2 * DAY;
+    if (cfg.paused || !(R[k] > 0)) return ['paused', 'Paused']; if (k !== 'gemini' && r && r.ok === false) return ['failed', 'Failed ' + fmtWhen(r.lastRun)]; if (late) return ['failed', 'Overdue'];
+    return k === 'maintenance' ? ['idle', `${checked} of ${elig.length} checked`] : holds[k].length ? ['busy', `${holds[k].length} waiting`] : ['idle', 'Idle']; };
+  const S = Object.fromEntries(R_AGENTS.map(k => [k, state(k)]));
+  const nodes = [{ k: 'manager', n: q, tip: `${q} open on the Research to-do list, waiting for the ${R_ROLE.manager[0]}` }, { k: 'claude', n: briefed.length, tip: `${briefed.length} briefed, waiting for the ${R_ROLE.claude[0]}` },
+    { k: 'gemini', n: gem.length, tip: `${gem.length} briefs in the Gemini Input folder with no result back yet` }, { k: 'reviewer', n: researched.length, tip: `${researched.length} researched, waiting for the ${R_ROLE.reviewer[0]}${held ? `; ${held} of them still wait for Gemini’s result` : ''}` },
+    { k: 'librarian', n: reviewed.length, tip: `${reviewed.length} reviewed, waiting for the ${R_ROLE.librarian[0]}` }, { k: 'library', n: total, tip: `${total} topics filed into your notes so far`, state: 'idle' },
+    { k: 'maintenance', n: `${checked}/${elig.length}`, tip: `${checked} of ${elig.length} notes checked in the last 90 days` }].map(x => ({ ...x, state: x.state || S[x.k][0] }));
+  const stat = (h, v, sub, bad) => `<div class="card"><h4>${h}</h4><div class="big${bad ? ' bad' : ''}">${v}</div><div class="sub">${sub}</div></div>`;
+  // What needs the user: tasks the Manager could not read, topics that stopped, and agents that failed or have not run
+  const todoId = indexOf('todo-research') ? 'todo-research' : '', open = (id, html) => id ? `<button type="button" data-open="${esc(id)}">${html}</button>` : html;
+  const needs = [...tasks.unclear.map(x => open(todoId, `<span class="t">${esc(x)}</span><span class="m">Marked unclear by ${esc(cast('manager').name)}: it is not clear what this task asks. Rewrite it on the Research to-do list and remove “· unclear”.</span>`)),
+    ...failed.map(t => `<span class="t">${esc(rkey(t))} · ${esc(t.topic || 'Untitled topic')}</span><span class="m">Stopped${t.error ? ': ' + esc(t.error) : ''}. To try again, add it to the Research to-do list as a new task.</span>`),
+    ...R_AGENTS.filter(k => S[k][0] === 'failed').map(k => { const r = resRuns.get(k) || {}; return `<span class="t">${esc(cast(k).name)}${cast(k).role ? ' · ' + esc(cast(k).role) : ''}</span><span class="m">${r.ok === false ? `Its last run failed (${esc(fmtWhen(r.lastRun))})${r.summary ? ': ' + esc(r.summary) : ''}.` : `It has not run since ${esc(fmtWhen(r.lastRun))}. Check its scheduled task.`}</span>`; })];
+  // The board: one column for each stage, oldest first, six cards at most
+  const tcard = (key, title, meta, id) => `<li>${open(id && indexOf(id) ? id : '', `${key ? `<span class="k">${esc(key)}</span>` : ''}<span class="t">${esc(title)}</span>${meta ? `<span class="m">${esc(meta)}</span>` : ''}`)}</li>`;
+  const tmeta = t => [ageOf(t.created), t.depth === 'deep' ? 'deep research' : '', gemWait(t) ? 'waiting for Gemini' : ''].filter(Boolean).join(' · ');
+  const col = (h, who, rows, cls) => `<section class="rbcol${cls ? ' ' + cls : ''}"><h4>${h} <small>${rows.length}</small></h4><p class="who">${esc(who)}</p><ul>${rows.slice(0, 6).join('') || '<li class="none">Nothing here</li>'}${rows.length > 6 ? `<li class="none">and ${rows.length - 6} more</li>` : ''}</ul></section>`;
+  const board = col('To-do', cast('manager').name, tasks.open.map(x => tcard('', x, ''))) + col('Research', cast('claude').name + ' and ' + cast('gemini').name, briefed.map(t => tcard(rkey(t), t.topic || 'Untitled topic', tmeta(t)))) +
+    col('Review', cast('reviewer').name, researched.map(t => tcard(rkey(t), t.topic || 'Untitled topic', tmeta(t)))) + col('Filing', cast('librarian').name, reviewed.map(t => tcard(rkey(t), t.topic || 'Untitled topic', tmeta(t)))) +
+    col('Filed', cast('library').name, filed.slice(0, 6).map(t => tcard(rkey(t), t.topic || 'Untitled topic', 'Filed ' + fmtWhen((t.filed || {}).at || t.updated), ((t.filed || {}).created || [])[0] || ((t.filed || {}).edited || [])[0])), 'done') +
+    (failed.length ? col('Stopped', 'Needs you', failed.map(t => tcard(rkey(t), t.topic || 'Untitled topic', t.error || 'stopped')), 'stop') : '');
+  const dis = readOnly ? ' disabled' : '';
+  const acard = k => { const c = cast(k), [st, chip] = S[k], r = resRuns.get(k), h = holds[k], line = c.line[st] || '';
+    const run = k === 'gemini' ? 'Runs in the Gemini app; the Reviewer reads its results from Drive' : r && r.lastRun ? `Last run ${fmtWhen(r.lastRun)}${r.summary ? ' · ' + r.summary : ''}` : 'No run yet';
+    return `<div class="rcard ${st}">${rport(k)}<div class="rc-h"><b>${esc(c.name)}</b>${c.role ? `<span>${esc(c.role)}</span>` : ''}</div><span class="rchip ${st}">${esc(chip)}</span>` +
+      `<div class="rc-b">${line ? `<p class="rc-line">${esc(line)}</p>` : ''}${h.length ? `<p><b>Next:</b> ${esc(h[0])}${h.length > 1 ? ` <span class="cnt">+${h.length - 1}</span>` : ''}</p>` : ''}<p class="rc-run">${esc(run)}</p></div>` +
+      `<label class="rrate"><span>${k === 'maintenance' ? 'Notes a run' : k === 'gemini' ? 'Briefs a day' : 'Topics a run'}</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-rate="${k}" value="${esc(R[k])}" aria-label="${esc(c.name)}: ${k === 'maintenance' ? 'notes' : 'topics'} in one run"${dis}></label></div>`; };
+  const through = cfg.paused ? 0 : Math.min(R.manager, R.claude, R.reviewer, R.librarian), cycle = !cfg.paused && R.maintenance > 0 ? Math.ceil(elig.length / R.maintenance) : 0;
   box.innerHTML =
-    `<div class="sblock"><div class="cards">${card('In to-do', q, 'research tasks waiting')}${card('In progress', active.length - failed.length, 'topics with the team')}${card('Processed', total, 'topics filed in your notes')}${failed.length ? card('Needs attention', failed.length, failed.length === 1 ? 'topic has stopped' : 'topics have stopped', true) : ''}</div></div>
-    <div class="rcols${resLay.includes('side') ? ' two' : ''}"><div><h3>Flow</h3>${resFlow(flow, resLay.includes('tall'))}
-      <p class="hint" style="max-width:72ch;margin:8px 0 0">Each box shows what is waiting for that agent. Dashed lines return work to the Research to-do list: up to two new topics from each paper the Reviewer writes, and any larger change Maintenance finds.</p></div>
-      <aside class="raside" aria-label="Being processed"><h3>Being processed</h3>${active.length ? `<ul class="rlist">${active.map(t => `<li><span class="t">${esc(t.topic || 'Untitled topic')}</span><span class="m${t.stage === 'failed' ? ' bad' : ''}">${esc(where(t))} · ${ageOf(t.created)}${t.depth === 'deep' ? ' · deep research' : ''}</span></li>`).join('')}</ul>` : '<p class="hint" style="margin:0">Nothing is with the team. Add topics to the Research to-do list.</p>'}
-        ${done.length ? `<h4>Recently filed</h4><ul class="rlist">${done.map(t => noteBtn(((t.filed || {}).created || [])[0] || ((t.filed || {}).edited || [])[0], t.topic || 'Untitled topic', 'Filed ' + fmtWhen((t.filed || {}).at || t.updated))).join('')}</ul>` : ''}</aside></div>
-    <div class="sblock"><h3>Flow rate</h3><p class="hint">How many topics each agent takes in one run (for Maintenance, how many notes it checks). 0 pauses that agent. A change applies from the agent’s next run.</p>
-      <div class="rrates">${R_AGENTS.map(([k, n]) => `<label class="rrate"><span>${n}</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-rate="${k}" value="${esc(R[k])}"${dis}></label>`).join('')}</div>
-      <label class="chk"><input type="checkbox" id="rpause"${cfg.paused ? ' checked' : ''}${dis}> Pause the whole team</label>
-      <label class="chk" style="margin-top:10px">No new topics from the Reviewer or Maintenance once the to-do list holds <input type="number" class="rnum" id="rcap" min="0" max="200" step="1" inputmode="numeric" value="${esc(cfg.queueCap)}"${dis}></label>
-      <p class="hint" style="margin:12px 0 0">${cfg.paused ? 'The team is paused: each agent stops at the start of its run.' : `At these rates about ${through} ${through === 1 ? 'topic' : 'topics'} a day ${through === 1 ? 'goes' : 'go'} from the to-do list into your notes${cycle ? `, and every note is checked about once every ${cycle} days` : ''}.`}</p></div>
-    <div class="sblock"><h3>Agents</h3><table class="stable"><tbody>${R_AGENTS.map(([k, n]) => { const r = resRuns.get(k); return `<tr><th scope="row">${n}</th><td${stale(k, r) || (r && r.ok === false) ? ' class="bad"' : ''}>${k === 'gemini' ? 'Runs in the Gemini app' : r && r.lastRun ? (r.ok === false ? 'Failed ' : 'Last run ') + esc(fmtWhen(r.lastRun)) + (stale(k, r) ? ' (overdue)' : '') : 'No run yet'}</td><td>${esc((r && r.summary) || (k === 'gemini' ? 'Results are read from the Gemini Output folder by the Reviewer' : ''))}</td></tr>`; }).join('')}</tbody></table></div>
-    <div class="sblock"><h3>Recent changes to your notes</h3>${resChanges.length ? `<ul class="rlist" style="max-width:760px">${resChanges.map(c => noteBtn(c.noteId, c.title || 'Untitled', `${c.kind === 'created' ? 'Created' : 'Edited'} by ${c.agent === 'maintenance' ? 'Maintenance' : 'the Librarian'} · ${fmtWhen(c.at)}${c.summary ? ' · ' + c.summary : ''}`)).join('')}</ul>` : '<p class="hint">Notes the Librarian files and small fixes by Maintenance are listed here, each with the text it replaced kept in the database.</p>'}</div>`;
-  $('rinfo').textContent = cfg.paused ? 'Paused' : `${active.length - failed.length} in progress`;
+    `<div class="sblock"><div class="cards">${stat('In to-do', q, 'research tasks waiting')}${stat('In progress', active, 'topics with the team')}${stat('Processed', total, 'topics filed in your notes')}${needs.length ? stat('Needs you', needs.length, needs.length === 1 ? 'thing to look at' : 'things to look at', true) : ''}</div></div>
+    ${needs.length ? `<div class="sblock rneed"><h3>Needs you</h3><ul class="rlist">${needs.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+    <div class="sblock"><h3>The team</h3>${resMap(nodes, resLay === 'tall')}
+      <p class="hint" style="max-width:72ch;margin:8px 0 0">The number beside each is what waits for it. Dashed lines return work to the Research to-do list: up to two new topics from each paper reviewed, and any larger change found when a note is checked.</p></div>
+    <div class="sblock"><h3>Topics</h3><div class="rb">${board}</div></div>
+    <div class="sblock"><h3>Agents and flow rate</h3><p class="hint">The number on each card is how many topics that agent takes in one run (for ${esc(cast('maintenance').name)}, how many notes it checks). 0 pauses it. A change applies from its next run.</p>
+      <div class="rcards">${R_AGENTS.map(acard).join('')}</div>
+      <label class="chk" style="margin-top:14px"><input type="checkbox" id="rpause"${cfg.paused ? ' checked' : ''}${dis}> Pause the whole team</label>
+      <label class="chk" style="margin-top:10px">No new topics from review or maintenance once the to-do list holds <input type="number" class="rnum" id="rcap" min="0" max="200" step="1" inputmode="numeric" value="${esc(cfg.queueCap)}"${dis}></label>
+      <p class="hint" style="margin:12px 0 0">${cfg.paused ? 'The team is paused: each agent stops at the start of its run.' : `At these rates about ${through} ${through === 1 ? 'topic' : 'topics'} a day ${through === 1 ? 'goes' : 'go'} from the to-do list into your notes${cycle ? `, and every note is checked about once every ${cycle} ${cycle === 1 ? 'day' : 'days'}` : ''}.`}</p></div>
+    <div class="sblock"><h3>Recent changes to your notes</h3>${resChanges.length ? `<ul class="rlist" style="max-width:760px">${resChanges.map(c => `<li>${open(c.noteId && indexOf(c.noteId) ? c.noteId : '', `<span class="t">${esc(c.title || 'Untitled')}</span><span class="m">${esc(`${c.kind === 'created' ? 'Created' : 'Edited'} by ${cast(c.agent === 'maintenance' ? 'maintenance' : 'librarian').name} · ${fmtWhen(c.at)}${c.summary ? ' · ' + c.summary : ''}`)}</span>`)}</li>`).join('')}</ul>` : '<p class="hint">Notes filed from research and small fixes from maintenance are listed here, each with the text it replaced kept in the database.</p>'}</div>`;
+  $('rinfo').textContent = cfg.paused ? 'Paused' : `${active} in progress`;
 }
 function openRes() {
   if (!db) return;
@@ -3016,7 +3064,7 @@ function openRes() {
   on(db.doc('meta/research'), s => { resCfg = s.exists ? s.data() : null; });
   on(db.collection('agents').limit(20), s => { resRuns = new Map(rows(s).map(r => [r.id, r])); });
   on(db.collection('changes').orderBy('at', 'desc').limit(12), s => { resChanges = rows(s); });
-  on(db.doc('bodies/todo-research'), s => { resQueue = s.exists ? openTasks((s.data() || {}).text) : 0; });
+  on(db.doc('bodies/todo-research'), s => { resTasks = openTasks(s.exists ? (s.data() || {}).text : ''); });
   pagedGet('checks', 'checked', null).then(m => { resChecks = [...m].map(([id, d]) => ({ id, ...d.data() })); renderRes(); }).catch(() => {});
 }
 function closeRes() { for (const u of resUnsubs) try { u(); } catch (e) {} resUnsubs = []; resOpen = false; $('resview').hidden = true; $('page').classList.remove('graphing'); $('resbtn').classList.remove('on'); if (!current) setPane(folder || $('q').value.trim() ? 'notes' : 'tags'); }
