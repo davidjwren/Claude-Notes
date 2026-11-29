@@ -218,7 +218,7 @@ mark{background:var(--mark);color:var(--ink);border-radius:2px}
 .picker input{width:100%;height:38px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:var(--side);font-size:calc(16px + var(--fd))}
 .picker button{display:block;width:100%;padding:8px 10px;border:0;border-radius:6px;background:none;color:var(--ink);text-align:left}
 .picker button:hover{background:var(--panel)}
-.body{min-height:55vh;overflow:hidden;field-sizing:content;padding:8px 0;border:0;background:transparent;resize:none;font-size:calc(16.5px + var(--fd));line-height:1.65}
+.body{display:block;width:100%;min-height:55vh;overflow:hidden;field-sizing:content;padding:8px 0;border:0;background:transparent;resize:none;font-size:calc(16.5px + var(--fd));line-height:1.65}
 .btn[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .ebody.split textarea{display:none}
 /* View mode: the markdown itself, styled as it is typed. The text in the box is always the exact markdown. */
@@ -444,13 +444,23 @@ select{appearance:none;-webkit-appearance:none;padding-right:26px!important;back
 .rtrack{stroke:var(--b2e);opacity:.45}.rfill{stroke:var(--acc)}
 .fc{padding:8px 0;border-bottom:1px solid var(--rule);font-size:calc(14px + var(--fd))}.fc small{color:var(--quiet)}
 .vd{display:inline-block;margin-right:6px;padding:0 8px;border:1px solid var(--edge);border-radius:999px;font-size:.85em;font-weight:600}.vd.bad{border-color:var(--bad);color:var(--bad)}
+/* Rendering and small motion: crisper text, the page's focus ring on drop-downs and links, a press on buttons; dialogs, menus and the toast ease in and leave at once */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+select:focus-visible,a:focus-visible{outline:2px solid var(--slate);outline-offset:1px}
+.prose :is(p,li,blockquote){text-wrap:pretty}.box h2,.prose :is(h2,h3,h4){text-wrap:balance}
+.saved,.meta,.item .m{font-variant-numeric:tabular-nums}
+.ib,.rowbtn,.btn,.sect,.chip,.ctx button,.crumbs button,.picker button,.mvlist button,.seg button,.movebar button{transition:background .12s,border-color .12s,scale .12s ease-out}
+:is(.btn,.ib,button.chip,.pbtn,.seg button,.movebar button):active:not(:disabled){scale:.96}
+.box,.ctx,.cslist,.picker,.movebar{transition:opacity .15s ease-out,translate .15s ease-out}.veil{transition:background-color .15s ease-out}
+@starting-style{.box,.ctx,.cslist,.picker,.movebar{opacity:0;translate:0 6px}.veil{background-color:transparent}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="shell" class="shell" data-pane="tags">
   <aside class="side tagsbar" aria-label="Folders"><div class="side-in">
     <div class="brand"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3 5.3 18.7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="name">Claude Notes</span>
-      <button id="newtop" class="ib" type="button" data-icon="newnote" aria-label="New note" title="New note"></button>
+      <button id="newtop" class="ib" type="button" data-icon="newnote" aria-label="New note" title="New note (N)"></button>
 </div>
     <div class="acts">
       <div id="quickbox" class="quickbox"><span data-icon="zap"></span><textarea id="quick" rows="1" placeholder="Quick note" aria-label="Quick note: the first line becomes the title"></textarea><div class="row qacts"><span class="qhint">First line is the title · Ctrl or Cmd + Enter saves</span><button id="quickcancel" class="btn ghost" type="button">Cancel</button><button id="quicksave" class="btn accbtn" type="button" disabled>Save</button></div></div>
@@ -461,6 +471,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:26px!important;back
     </div>
     <nav id="folders" class="folders"></nav>
     <div class="sidefoot">
+      <div id="sync" class="backup" role="status" title="Whether this device’s changes have reached the notes database"></div>
       <div id="backup" class="backup"></div>
       <button id="lockbtn" class="rowbtn" type="button" hidden></button>
       <button id="trashbtn" class="rowbtn" type="button" data-icon="trash">Recently deleted</button>
@@ -504,7 +515,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:26px!important;back
         <select id="gtag" aria-label="Highlight a tag folder"><option value="">Highlight a top-level folder…</option></select>
         <button id="gfold" class="btn ghost" type="button" aria-pressed="true" title="Show tag folders as nodes, with each note joined to its folders">Folders</button>
         <button id="gfit" class="btn ghost" type="button">Fit</button><span id="ginfo" class="hint"></span></div>
-      <div class="gwrap" id="gwrap"><canvas id="gcanvas"></canvas><div id="gtip" class="gtip" hidden></div></div>
+      <div class="gwrap" id="gwrap"><canvas id="gcanvas" role="img" aria-label="Graph of your notes and the links between them. The same notes are listed in the sidebar."></canvas><div id="gtip" class="gtip" hidden></div></div>
       <div id="glegend" class="glegend"></div>
     </section>
     <section id="statsview" class="statsview" aria-label="Statistics" hidden>
@@ -520,7 +531,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:26px!important;back
         <section id="bpinned" class="bsec" aria-label="Pinned notes" hidden></section>
         <section id="bideas" class="bsec" aria-label="Ideas" hidden></section>
       </div>
-      <div id="conflict" class="conflict" hidden>This note changed on another device. <button id="theirs" class="btn" type="button">Load theirs</button><button id="mine" class="btn ghost" type="button">Keep mine</button></div>
+      <div id="conflict" class="conflict" role="alert" hidden><span id="conflictmsg"></span> <button id="keptopen" class="btn" type="button">Open my version</button><button id="keptok" class="btn ghost" type="button">Dismiss</button></div>
       <article id="reader" hidden><h1 id="rtitle" class="rt"></h1><div id="rmeta" class="meta"></div><div id="rtags" class="chips"></div><div id="rkw" class="kw" hidden></div><div id="rsummary" class="summary" hidden></div><div id="rbody" class="prose"></div><div id="rback" class="backlinks" hidden></div></article>
       <div id="editor" class="editor" hidden>
         <textarea id="title" class="title" rows="1" placeholder="Title" autocomplete="off" aria-label="Title"></textarea>
@@ -820,7 +831,7 @@ function inFolder(n, f) {
 }
 
 /* State */
-let db = null, dl = null, notes = [], current = null, dirty = false, saving = null, queued = false, timer = null, remote = null;
+let db = null, dl = null, notes = [], current = null, dirty = false, saving = null, queued = false, timer = null, kept = null, fresh = false, syncErr = '', draining = false;
 let readOnly = false, mode = 'read', folder = null, backup = null, connected = false, ask = null, tree = null;
 const labels = new Map(), titleMap = new Map(), ownStamps = new Set(), bodies = new Map();
 let bodiesAt = 0, bodiesLoading = null;
@@ -849,7 +860,7 @@ const fmtWhen = d => { if (!d) return ''; const x = new Date(d); return x.toDate
 const newId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
 const wordCount = t => (t.match(/\S+/g) || []).length;
 const errCode = e => (e && e.code) || 'error';
-const setSaved = (t, bad) => { $('saved').textContent = t; $('saved').classList.toggle('bad', !!bad); $('saved').role = bad ? 'alert' : null; };
+const setSaved = (t, bad) => { $('saved').textContent = t; $('saved').classList.toggle('bad', !!bad); $('saved').role = bad ? 'alert' : 'status'; };
 // Grow the title and text boxes to their content where CSS field-sizing is missing (older Safari, Firefox)
 /* View mode: a second editing box that shows the markdown with its formatting. Tags are only wrapped around the text, never
    added to it, so the box's text is always the note's markdown. The hidden textarea stays the copy everything else reads. */
@@ -924,7 +935,7 @@ function applySettings() {
   if (settings.font === 'aptos') delete r.dataset.font; else r.dataset.font = settings.font;
   if (settings.size === 'small' || settings.size === 'large') r.dataset.size = settings.size; else delete r.dataset.size;
   $('sizes').value = settings.size === 'small' || settings.size === 'large' ? settings.size : 'medium';
-  for (const b of $('themes').children) b.classList.toggle('on', b.dataset.themeOpt === settings.theme);
+  for (const b of $('themes').children) { b.classList.toggle('on', b.dataset.themeOpt === settings.theme); b.ariaPressed = String(b.dataset.themeOpt === settings.theme); }
   renderPalBtn('palday', settings.day); renderPalBtn('palnight', settings.night);
   const fo = FONTS.find(x => x[0] === settings.font) || FONTS[0]; $('fonts').value = fo[0]; $('fonts').style.fontFamily = fo[2];
   $('setmodel').value = modelKey(); $('setfact').value = modelKey('fact'); $('pfactlbl').textContent = `Fact-check (uses ${MODELS[modelKey('fact')][2]})`;
@@ -1058,12 +1069,12 @@ function renderNotes() {
   $('nsub').classList.remove('bad');
   $('nsub').textContent = (q ? `${rows.length} ${rows.length === 1 ? 'match' : 'matches'} for “${q}”${bodiesLoading ? ', searching note text…' : ''}` : `${rows.length} ${rows.length === 1 ? 'note' : 'notes'}`) + (filt ? ' · filtered' : '');
   $('list').innerHTML = subs.map(c => `<li><button type="button" class="item sub" data-sub="tag:${esc(c.key)}"><span class="t">${esc(c.name)}</span><span class="m">Folder · ${c.ids.size} ${c.ids.size === 1 ? 'note' : 'notes'}</span></button></li>`).join('') + (rows.length ? rows.map(([n, snip]) => `<li><button type="button" class="item${current && current.id === n.id ? ' on' : ''}" data-id="${esc(n.id)}"${dragAttr()}><span class="t">${n.enc ? `<span class="lk" title="${n.locked ? 'Locked' : 'Encrypted'}">${icon(n.locked ? 'lock' : 'unlock')}</span>` : ''}${esc(n.title || 'Untitled')}</span><span class="m">${n.pinned ? '<span class="pin">Pinned</span> · ' : ''}${sortBy === 'created' ? 'Created ' + esc(fmtWhen(n.created)) : esc(fmtWhen(n.updated))}${(n.tags || []).length ? ' · ' + esc(n.tags.join(', ')) : ''}${n.source && n.source !== 'manual' ? ' · from ' + esc(n.source) : ''}</span>${snip ? `<span class="s">${snip}</span>` : n.summary ? `<span class="s">${esc(n.summary)}</span>` : ''}</button></li>`).join('')
-    : `<li class="empty">${!connected ? 'Loading notes…' : q ? 'No notes match.' : subs.length ? 'No notes in this folder itself. Open a folder above.' : 'No notes here yet.'}</li>`);
+    : `<li class="empty">${!connected ? 'Loading notes…' : q ? 'No notes match. Try fewer or different words.' : subs.length ? 'No notes in this folder itself. Open a folder above.' : 'No notes here yet.'}</li>`);
 }
 function findNode(key) { let node = tree; for (const seg of key.split('/')) { node = node && node.children.get(seg); if (!node) return null; } return node; }
 function renderFoot() {
   const b = $('backup');
-  if (!backup) { b.textContent = 'No backup yet'; b.classList.add('bad'); return; }
+  if (!backup) { b.textContent = 'No backup yet'; b.classList.remove('bad'); return; }
   const age = (Date.now() - Date.parse(backup.lastRunAt)) / 36e5, ok = backup.ok && age < STALE_HOURS;
   b.textContent = (ok ? 'Last backup ' : backup.ok ? 'Backup overdue: last ' : 'Last backup failed ') + fmtWhen(backup.lastRunAt) + ' · ' + notes.length + (notes.length === 1 ? ' note' : ' notes');
   b.classList.toggle('bad', !ok);
@@ -1136,17 +1147,79 @@ async function goHistory(step) {
   hpos = p; await openNote(hist[p], { nav: true });
 }
 function setHash(id) { try { if (id) { if (location.hash !== '#n-' + id) location.hash = 'n-' + id; } else if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+/* Sync. The notes database is last-write-wins with no transactions, so the page does the checking itself:
+   - each open note remembers `base`, the `updated` stamp of the saved version its text came from;
+   - push() reads the saved version before writing and, if it has moved on and differs, keeps both: the saved version stays in the note
+     and this device's text becomes a new note titled "… (conflicted copy, date time)";
+   - an edit that could not be uploaded waits in this browser (drafts) and goes through the same check when the connection returns;
+   - failures are logged (console and the last 50 lines in this browser, under cn-synclog) and shown in the sidebar footer. */
+const syncLog = (what, e) => { const line = new Date().toISOString() + ' ' + what + (e ? ' (' + errCode(e) + (e.message ? ': ' + e.message : '') + ')' : ''); console.warn('[notes sync] ' + line); store.set('synclog', [...store.get('synclog', []), line].slice(-50)); };
+const lerr = what => e => { syncErr = what + ' stopped updating (' + errCode(e) + '); reload the page'; syncLog(what + ' listener stopped', e); renderSync(); };
+const drafts = () => store.get('drafts', {}), dropDraft = id => { const d = drafts(); if (id in d) { delete d[id]; store.set('drafts', d); } };
+function renderSync() {
+  if (!db) return;
+  const n = Object.keys(drafts()).length, off = !navigator.onLine || !fresh;
+  $('sync').textContent = syncErr ? 'Sync error: ' + syncErr : !connected ? 'Connecting…' : off ? 'Offline: ' + (n || dirty ? 'changes will upload when the connection returns' : 'showing the last copy loaded') : saving || dirty || n ? 'Syncing…' : 'Synced';
+  $('sync').classList.toggle('bad', !!syncErr || (connected && off));
+}
+/* Upload one edit e = {id, isNew, enc, created, source, base, title, tags, keywords, text}. Resolves {id, stamp, enc, ix, theirs}: `theirs` is set
+   when the saved version had changed, in which case the edit went to a new note (id) and the saved version was left alone. */
+async function push(e) {
+  // A note that is encrypted, or tagged into an encrypted folder, is stored as one blob; its index record keeps no title, keywords, links or other tags
+  const enc = canEnc && (e.enc || inEnc(e.tags)); if (enc && !vaultKey) throw { code: 'locked' };
+  let id = e.id, isNew = e.isNew, title = e.title, theirs = null;
+  if (!isNew) {
+    const s = await db.doc('bodies/' + id).get(), d = s.exists ? s.data() : null;
+    if (!d) isNew = true; // deleted on another device (it is in Recently deleted there): this edit puts the note back rather than losing the text
+    else if (d.updated !== e.base) {
+      let t = d.text || ''; if (t.startsWith(ENC)) t = (await decBlob(t)).text || '';
+      if (t !== e.text) { theirs = { text: t, updated: d.updated }; id = newId(); isNew = true; title = (title || 'Untitled') + ' (conflicted copy, ' + dMonY() + ' ' + fmtTime(Date.now()) + ')'; }
+    }
+  }
+  const stamp = new Date().toISOString(), links = linksIn(e.text, id); ownStamps.add(stamp);
+  const ix = enc ? { title: 'Locked note', tags: e.tags.filter(t => inEnc([t])), keywords: [], links: [], summary: '', words: 0, enc: true } : { title, tags: e.tags, keywords: e.keywords, links, words: wordCount(e.text) };
+  await db.doc('bodies/' + id).set({ text: enc ? await encBlob({ title, tags: e.tags, keywords: e.keywords, links, text: e.text }) : e.text, updated: stamp });
+  if (isNew) await db.doc('notes/' + id).set({ summary: '', ...ix, source: e.source, created: theirs ? stamp : e.created, updated: stamp, summarised: null, pinned: false });
+  else await db.doc('notes/' + id).update({ ...ix, updated: stamp });
+  if (enc) plain.set(id, { title, tags: e.tags, keywords: e.keywords, links });
+  dropDraft(e.id); fresh = true;
+  if (theirs) syncLog('conflict on "' + (e.title || 'Untitled') + '" (' + e.id + '): both versions kept, this device’s as ' + id);
+  return { id, stamp, enc, ix, theirs };
+}
+// Edits that never reached the database (offline, or the page was closed first) are uploaded when it can be reached again
+async function flushDrafts() {
+  if (draining || !connected || readOnly) return; draining = true;
+  try {
+    for (const e of Object.values(drafts())) {
+      if (current && current.id === e.id && (dirty || saving)) continue; // the open editor has newer text and saves it itself
+      try {
+        const r = await push(e), name = '“' + (e.title || 'Untitled') + '”'; bodies.set(r.id, e.text);
+        if (r.theirs) showMove(name + ' changed on another device while this one was offline. Both versions were kept; this device’s is the “conflicted copy”.', null, true);
+        else { showMove('Offline changes to ' + name + ' uploaded.'); if (current && current.id === e.id && !dirty) { current.base = r.stamp; current.isNew = false; $('body').value = e.text; mode === 'read' ? renderReader() : renderPv(); } }
+      } catch (err) { syncLog('queued edit to ' + e.id + ' not uploaded', err); if (errCode(err) === 'unavailable') { fresh = false; break; } }
+    }
+  } finally { draining = false; renderSync(); }
+}
+// A saved version of the open note, from the live listener or a re-read: shown at once unless this device has unsaved text (then save() keeps both)
+async function applyRemote(id, s) {
+  if (!current || current.id !== id || !s.exists || s.metadata.hasPendingWrites || s.metadata.fromCache) return;
+  const d = { ...s.data() }; if (!d.updated || ownStamps.has(d.updated) || d.updated === current.base) return;
+  if ((d.text || '').startsWith(ENC)) { if (!vaultKey) return; try { d.text = (await decBlob(d.text)).text || ''; } catch (e) { return; } if (!current || current.id !== id) return; }
+  if (dirty || saving) return;
+  current.base = d.updated; bodies.set(id, d.text || '');
+  if (d.text === $('body').value) return;
+  $('body').value = d.text || ''; mode === 'read' ? renderReader() : renderPv(); setSaved('Updated from another device');
+}
 function watchBody(id) {
   if (current.unsub) current.unsub();
-  current.unsub = db.doc('bodies/' + id).onSnapshot(async s => {
-    if (!current || current.id !== id || !s.exists || s.metadata.hasPendingWrites) return;
-    const d = s.data(); if (!d.updated || ownStamps.has(d.updated)) return;
-    if ((d.text || '').startsWith(ENC)) { if (!vaultKey) return; try { d.text = (await decBlob(d.text)).text || ''; } catch (e) { return; } if (!current || current.id !== id) return; }
-    ownStamps.add(d.updated); bodies.set(id, d.text || '');
-    if (d.text === $('body').value) return;
-    if (mode === 'read' && !dirty) { $('body').value = d.text || ''; renderReader(); setSaved('Updated from another device'); }
-    else { remote = d; $('conflict').hidden = false; }
-  }, () => {});
+  current.unsub = db.doc('bodies/' + id).onSnapshot(s => applyRemote(id, s), lerr('The open note'));
+}
+// Back in the foreground or back online: the live listener may have been silent meanwhile, so read the open note again and upload anything queued
+async function resync() {
+  if (!db || !connected) return;
+  renderSync(); flushDrafts();
+  const c = current; if (!c || c.isNew || dirty || saving) return;
+  try { await applyRemote(c.id, await db.doc('bodies/' + c.id).get()); } catch (e) { syncLog('re-reading the open note failed', e); }
 }
 function loadEditor(id, idx, text, isNew) {
   if (current && current.unsub) current.unsub();
@@ -1154,7 +1227,7 @@ function loadEditor(id, idx, text, isNew) {
   if (!$('graphview').hidden) closeGraph(); if (statsOpen) closeStats();
   setTimeout(renderChat);
   $('title').value = idx.title || ''; $('tags').value = (idx.tags || []).join(', '); $('kw').value = (idx.keywords || []).join(', '); $('body').value = text;
-  $('conflict').hidden = true; remote = null; dirty = false;
+  $('conflict').hidden = true; dirty = false;
   setSaved(isNew ? 'New note, not saved yet' : '');
   if (!isNew) watchBody(id);
   setMode(isNew ? 'edit' : 'read'); setPane('note'); renderNotes(); setHash(isNew ? '' : id);
@@ -1175,11 +1248,10 @@ async function openNote(id, opts = {}) {
   try {
     const s = await db.doc('bodies/' + id).get();
     const d = s.exists ? s.data() : { text: '' };
-    if (d.updated) ownStamps.add(d.updated);
     let text = d.text || '', meta = n; if (text.startsWith(ENC)) { const { text: t, ...m } = await decBlob(text); text = t || ''; plain.set(id, m); meta = { ...n, ...m, enc: true }; }
     bodies.set(id, text);
     if (!opts.nav) pushHistory(id);
-    loadEditor(id, meta, text, false); logAct({ opened: { [id]: 1 } });
+    loadEditor(id, meta, text, false); current.base = d.updated; renderFolders(); logAct({ opened: { [id]: 1 } }); // the sidebar's Most recent, Help and GitHub rows mark the open note
   } catch (e) { setSaved('Could not open this note (' + errCode(e) + ')', true); }
 }
 async function newNote(tag) {
@@ -1193,7 +1265,7 @@ function onEdit() {
   metaSum();
   if (!current || readOnly) return;
   if (pvOn && document.activeElement !== $('pv') && $('pv').textContent !== $('body').value) renderPv();
-  dirty = true; setSaved('Editing…');
+  dirty = true; setSaved('Editing…'); renderSync();
   clearTimeout(timer); timer = setTimeout(save, SAVE_DELAY);
 }
 function linksIn(text, self) { return [...new Set([...text.matchAll(/\[\[([^\]\n]{1,200})\]\]/g)].map(m => resolveTitle(m[1].split('|')[0].split('#')[0].trim())).filter(id => id && id !== self))]; }
@@ -1203,34 +1275,44 @@ async function save() {
   if (saving) { queued = true; return saving; }
   dirty = false;
   const c = current, text = $('body').value, title = $('title').value.trim();
-  const { tags, trimmed } = parseTags($('tags').value), keywords = parseList($('kw').value), links = linksIn(text, c.id);
-  const stamp = new Date().toISOString(); ownStamps.add(stamp);
+  const { tags, trimmed } = parseTags($('tags').value), keywords = parseList($('kw').value);
+  const e = { id: c.id, isNew: c.isNew, enc: c.enc, created: c.created, source: c.source, base: c.base, title, tags, keywords, text };
+  // shortcut: an encrypted note is not queued in the browser, where the draft would sit unencrypted; it only retries while the page stays open. Upgrade by encrypting drafts with the vault key.
+  if (!(canEnc && (c.enc || inEnc(tags)))) store.set('drafts', { ...drafts(), [c.id]: e });
   setSaved('Saving…');
   saving = (async () => {
     try {
-      // A note that is encrypted, or tagged into an encrypted folder, is stored as one blob; its index record keeps no title, keywords, links or other tags
       await 0; // so that a throw below happens after `saving` is set, and the finally can clear it
-      const enc = canEnc && (c.enc || inEnc(tags)); if (enc && !vaultKey) throw { code: 'locked' };
-      const ix = enc ? { title: 'Locked note', tags: tags.filter(t => inEnc([t])), keywords: [], links: [], summary: '', words: 0, enc: true } : { title, tags, keywords, links, words: wordCount(text) };
-      await db.doc('bodies/' + c.id).set({ text: enc ? await encBlob({ title, tags, keywords, links, text }) : text, updated: stamp });
-      if (enc) { c.enc = true; plain.set(c.id, { title, tags, keywords, links }); }
-      if (c.isNew) {
-        await db.doc('notes/' + c.id).set({ summary: '', ...ix, source: c.source, created: c.created, updated: stamp, summarised: null, pinned: false });
-        c.isNew = false; if (current === c) { watchBody(c.id); setHash(c.id); }
-      } else {
-        await db.doc('notes/' + c.id).update({ ...ix, updated: stamp });
+      const r = await push(e); if (!syncErr.startsWith('The ')) syncErr = ''; // a dead listener ("The … stopped updating") stays flagged until reload
+      if (r.enc && !r.theirs) c.enc = true;
+      if (r.theirs) { // the saved version had changed: it stays in the note, and this device's text is now the note r.id
+        bodies.set(r.id, text); kept = r.id;
+        const msg = 'This note was changed on another device while it was being edited here. Both versions were kept: this one is the other device’s, and yours is saved as a “conflicted copy” beside it.';
+        showMove(msg, null, true); // said here as well as in the banner, which goes when another note is opened
+        if (current === c && $('body').value !== text) dirty = true; // more was typed meanwhile: the next save goes through the same check
+        else if (current === c) {
+          c.base = r.theirs.updated; bodies.set(c.id, r.theirs.text); $('body').value = r.theirs.text;
+          const n = indexOf(c.id); if (n) { $('title').value = n.title || ''; $('tags').value = (n.tags || []).join(', '); $('kw').value = (n.keywords || []).join(', '); }
+          $('conflictmsg').textContent = msg; $('conflict').hidden = false; mode === 'read' ? renderReader() : renderPv(); setSaved('Both versions kept', true);
+        }
+        return;
       }
-      bodies.set(c.id, text); logAct({ edited: { [c.id]: topOf(ix.tags) } }); if (enc) renderPagebar();
-      if (current === c) setSaved(trimmed ? 'Saved; tags trimmed to 4 levels' : 'Saved ' + fmtTime(stamp), trimmed);
-    } catch (e) {
-      const code = errCode(e); if (current === c) dirty = true;
-      if (code === 'unavailable') { setSaved('Not saved yet; retrying', true); setTimeout(save, 4000); }
-      else if (code === 'quota_exceeded') setSaved('Not saved: the notes database is full.', true);
+      const wasNew = c.isNew; c.base = r.stamp;
+      if (c.isNew) { c.isNew = false; if (current === c) { watchBody(c.id); setHash(c.id); } }
+      bodies.set(c.id, text); logAct({ edited: { [c.id]: topOf(r.ix.tags) } }); if (r.enc) renderPagebar();
+      const dup = wasNew && title && notes.some(n => n.id !== c.id && (n.title || '').toLowerCase() === title.toLowerCase());
+      if (current === c) setSaved(dup ? 'Saved. Another note is already called “' + title + '”.' : trimmed ? 'Saved; tags trimmed to 4 levels' : 'Saved ' + fmtTime(r.stamp), dup || trimmed);
+    } catch (err) {
+      const code = errCode(err); if (current === c) dirty = true;
+      syncLog('save of ' + c.id + ' failed', err);
+      if (code === 'unavailable') { fresh = false; setSaved('Not saved yet; retrying', true); setTimeout(save, 4000); }
+      else if (code === 'quota_exceeded') { syncErr = 'the notes database is full'; setSaved('Not saved: the notes database is full.', true); }
       else if (code === 'locked') setSaved('Not saved yet: unlock encryption (the padlock at the foot of the sidebar) to save this note.', true);
-      else if (code === 'revoked' || code === 'invalid_argument') { readOnly = true; setMode('read'); setSaved('Read-only: saving is not allowed here (' + code + ')', true); }
-      else setSaved('Not saved (' + code + '). Copy your text before leaving.', true);
-    } finally { saving = null; if (queued) { queued = false; save(); } }
+      else if (code === 'revoked' || code === 'invalid_argument') { syncErr = 'saving is not allowed here (' + code + ')'; readOnly = true; setMode('read'); setSaved('Read-only: saving is not allowed here (' + code + ')', true); }
+      else { syncErr = 'a note was not saved (' + code + ')'; setSaved('Not saved (' + code + '). Copy your text before leaving.', true); }
+    } finally { saving = null; renderSync(); if (queued) { queued = false; save(); } }
   })();
+  renderSync();
   return saving;
 }
 async function flush() { if (dirty) await save(); while (saving) await saving; }
@@ -1268,7 +1350,6 @@ async function togglePin(id = current && current.id) {
 }
 async function deleteNote(nid = current && current.id) {
   const n = nid && indexOf(nid); if (!n) return;
-  if (!(await confirmBox(`Delete “${n.title || 'Untitled'}”? It stays in Recently deleted for ${TRASH_DAYS} days.`, 'Delete'))) return;
   const c = current && current.id === nid ? current : null, id = n.id, index = idxOf(n);
   try {
     let text;
@@ -1277,8 +1358,9 @@ async function deleteNote(nid = current && current.id) {
     await db.doc('trash/' + id).set({ index, body: { text, updated: index.updated }, deletedAt: new Date().toISOString() });
     await db.doc('bodies/' + id).delete(); await db.doc('notes/' + id).delete();
     if (c && c.unsub) c.unsub(); bodies.delete(id); older.delete(id);
-    if (c && current === c) { current = null; setSaved(''); $('undoai').hidden = true; setHash(''); setMode('read'); setPane(folder || $('q').value ? 'notes' : 'tags'); }
+    if (c && current === c) { current = null; $('conflict').hidden = true; setSaved(''); $('undoai').hidden = true; setHash(''); setMode('read'); setPane(folder || $('q').value ? 'notes' : 'tags'); }
     if (folder === 'trash') renderNotes();
+    showMove(`“${n.title || 'Untitled'}” moved to Recently deleted.`, { run: () => restore(id, true) });
   } catch (e) { setSaved('Not deleted (' + errCode(e) + ')', true); }
 }
 // Close the open note: save anything pending, then go back to the blank page (the note list on a phone)
@@ -1287,7 +1369,7 @@ async function closeNote() {
   await flush();
   if (dirty) return; // the save failed: keep the note open so the text is not lost
   if (current.unsub) current.unsub();
-  current = null; setSaved(''); $('undoai').hidden = true; setHash(''); setChat(false); setMode('read'); setPane(folder || $('q').value ? 'notes' : 'tags'); renderFolders(); renderNotes();
+  current = null; $('conflict').hidden = true; setSaved(''); $('undoai').hidden = true; setHash(''); setChat(false); setMode('read'); setPane(folder || $('q').value ? 'notes' : 'tags'); renderFolders(); renderNotes();
 }
 /* Note, folder and GitHub menus: see Menus below */
 
@@ -1301,14 +1383,15 @@ async function renderTrash() {
     $('list').innerHTML = s.docs.length ? s.docs.map(d => { const v = d.data(); return `<li class="trashrow"><span class="t">${esc(v.index && v.index.title || 'Untitled')}</span><span class="m">Deleted ${esc(fmtWhen(v.deletedAt))}</span><button type="button" class="btn ghost" data-restore="${esc(d.id)}">Restore</button><button type="button" class="btn ghost" data-purge="${esc(d.id)}">Delete forever</button></li>`; }).join('') : `<li class="empty">Nothing deleted in the last ${TRASH_DAYS} days.</li>`;
   } catch (e) { $('list').innerHTML = `<li class="empty">Could not load deleted notes (${esc(errCode(e))}).</li>`; }
 }
-async function restore(id) {
+async function restore(id, undo) {
+  const inTrash = () => { if (folder === 'trash' && !$('q').value.trim()) renderTrash(); };
   try {
-    const s = await db.doc('trash/' + id).get(); if (!s.exists) return renderTrash();
+    const s = await db.doc('trash/' + id).get(); if (!s.exists) return undo ? showMove('That note is no longer in Recently deleted.', null, true) : inTrash();
     const v = s.data(), stamp = new Date().toISOString(); ownStamps.add(stamp);
     await db.doc('bodies/' + id).set({ text: (v.body && v.body.text) || '', updated: stamp });
     await db.doc('notes/' + id).set({ ...v.index, updated: stamp });
-    await db.doc('trash/' + id).delete(); renderTrash();
-  } catch (e) { toast('Not restored (' + errCode(e) + ')', true); }
+    await db.doc('trash/' + id).delete(); inTrash(); if (undo) showMove('Note restored.');
+  } catch (e) { if (undo) showMove('Not restored (' + errCode(e) + ')', null, true); else toast('Not restored (' + errCode(e) + ')', true); }
 }
 async function purge(id) {
   if (!(await confirmBox('Delete this note permanently? Only an older Drive backup would still hold it.', 'Delete forever'))) return;
@@ -2209,7 +2292,7 @@ async function setEnc(id, on, tags) {
     await writeWithRetry('bodies/' + id, { text, updated: stamp });
     await writeWithRetry('notes/' + id, { ...base, ...m, summary: '', words: wordCount(text), updated: stamp }); plain.delete(id);
   }
-  bodies.set(id, text); if (current && current.id === id) { current.enc = on; $('tags').value = m.tags.join(', '); }
+  bodies.set(id, text); if (current && current.id === id) { current.enc = on; current.base = stamp; $('tags').value = m.tags.join(', '); }
   renderPagebar();
 }
 async function encNote(on) {
@@ -2584,6 +2667,7 @@ document.addEventListener('drop', e => {
 document.addEventListener('dragend', endDrag);
 $('moveundo').addEventListener('click', async () => {
   const u = moveUndo; if (!u) return; moveUndo = null; $('moveundo').hidden = true;
+  if (u.run) { showMove('Restoring…'); await u.run(); return; }
   showMove('Undoing…');
   const failed = await retag(u.list);
   if (u.after) u.after(); renderFolders(); renderNotes(); renderPagebar();
@@ -2592,8 +2676,13 @@ $('moveundo').addEventListener('click', async () => {
 
 /* ---------- Menus: notes, tag folders and the GitHub section (right-click, menu key, or long press) ---------- */
 let ctxId = null, ctxFrom = null, ctxCtx = '';
+// The open note's own Pin, Move to… and Delete, for the Actions menu (a new, unsaved note has none)
+function noteActs() {
+  const n = current && !current.isNew && !readOnly && connected && indexOf(current.id); if (!n) return [];
+  return [['pin', n.pinned ? 'pinned' : 'pin', n.pinned ? 'Unpin' : 'Pin'], ...(n.source === 'github' ? [] : [['move', 'move', 'Move to…'], ['del', 'trash', 'Delete']])];
+}
 function ctxItems(el) {
-  if (el.id === 'actbtn') return [...(sample && !readOnly ? [['improve', 'wand', 'Auto-improve'], ['write', 'sparkle', 'Write with Claude'], ['sum', 'doc', 'Summarise'], ['map', 'branch', 'Mind map this note']] : []), ['links', 'graph', 'Map Links'], ...(readOnly ? [] : [['fmt', 'code', 'Format code'], ['flink', 'ext', 'Link a file']]), ['expmd', 'download', 'Export as Markdown'], ['exppdf', 'doc', 'Export as PDF']];
+  if (el.id === 'actbtn') return [...(sample && !readOnly ? [['improve', 'wand', 'Auto-improve'], ['write', 'sparkle', 'Write with Claude'], ['sum', 'doc', 'Summarise'], ['map', 'branch', 'Mind map this note']] : []), ['links', 'graph', 'Map Links'], ...(readOnly ? [] : [['fmt', 'code', 'Format code'], ['flink', 'ext', 'Link a file']]), ['expmd', 'download', 'Export as Markdown'], ['exppdf', 'doc', 'Export as PDF'], ...noteActs()];
   if (el.id === 'encbtn') return current && current.enc ? [['elock', 'lock', 'Lock now'], ['edec', 'unlock', 'Decrypt this note…'], ['', '', 'Encrypted: the title, text, tags and links are stored unreadable. That does not cover text you send to Claude, or the note while it is open.']] : [['eenc', 'lock', 'Encrypt this note…'], ['', '', 'Not encrypted: stored as plain text in your notes database.']];
   if (el.id === 'ghsect') return [['ghsync', 'refresh', 'Sync now'], ['ghpick', 'list', 'Choose repositories…'], ['', '', ghInfo()]];
   if (el.dataset.folder === 'tag:' + TODO) return null;
@@ -2605,7 +2694,7 @@ function ctxItems(el) {
 }
 function openCtx(el, x, y) {
   if ((readOnly || !connected) && el.id !== 'actbtn') return; const items = ctxItems(el); if (!items) return;
-  ctxFrom = el; ctxId = el.dataset.id || el.dataset.open || (el.dataset.folder ? el.dataset.folder.slice(4) : null);
+  ctxFrom = el; ctxId = el.dataset.id || el.dataset.open || (el.dataset.folder ? el.dataset.folder.slice(4) : el.id === 'actbtn' && current ? current.id : null);
   ctxCtx = el.dataset.id && folder && folder.startsWith('tag:') && !$('q').value.trim() ? folder.slice(4) : '';
   const m = $('ctx'); m.setAttribute('aria-label', el.id === 'ghsect' ? 'GitHub actions' : el.dataset.folder ? 'Folder actions' : 'Note actions');
   m.innerHTML = items.map(([a, ic, t]) => a ? `<button type="button" role="menuitem" data-act="${a}">${icon(ic)}${esc(t)}</button>` : `<div class="ctxinfo">${esc(t)}</div>`).join('');
@@ -3131,8 +3220,8 @@ $('flinkbtn').addEventListener('click', insertFile);
 $('linkbtn').addEventListener('click', () => { $('picker').hidden = !$('picker').hidden; if (!$('picker').hidden) { $('pq').value = ''; renderPicker(); $('pq').focus(); } });
 $('pq').addEventListener('input', renderPicker);
 $('plist').addEventListener('click', e => { const b = e.target.closest('[data-link]'); if (b) insertLink(b.dataset.link); });
-$('theirs').addEventListener('click', () => { if (!remote) return; $('body').value = remote.text || ''; dirty = false; remote = null; $('conflict').hidden = true; setSaved('Loaded the other device’s version'); if (mode === 'read') renderReader(); });
-$('mine').addEventListener('click', () => { remote = null; $('conflict').hidden = true; dirty = true; save(); });
+$('keptopen').addEventListener('click', () => { if (kept) openNote(kept); });
+$('keptok').addEventListener('click', () => { $('conflict').hidden = true; });
 $('trashbtn').addEventListener('click', () => selectFolder('trash'));
 $('export').addEventListener('click', exportAll);
 $('sortsel').addEventListener('change', () => { store.set('sort', $('sortsel').value); renderNotes(); });
@@ -3245,9 +3334,12 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { const open = ['writeveil', 'sumveil', 'impveil', 'factveil', 'mapveil'].find(v => !$(v).hidden); if (!$('ctx').hidden) closeCtx(true); else if (!$('mvveil').hidden) closeMove(); else if (!$('txtveil').hidden) closeText(null); else if (!$('repoveil').hidden) $('repoveil').hidden = true; else if (!$('veil').hidden) closeBox(false); else if (!$('vaultveil').hidden) { if (vMode !== 'rec') vDone(false); } else if (open) { if (aiCtl) aiCtl.abort(); $(open).hidden = true; wsEnd(null); } else if (!$('setveil').hidden) $('setveil').hidden = true; else if (!$('picker').hidden) $('picker').hidden = true; else if (!$('chat').hidden) setChat(false); else if (document.body.classList.contains('focus')) setFocus(false); }
   else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'f' && mode === 'edit') { e.preventDefault(); setFocus(!document.body.classList.contains('focus')); }
   else if (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); goHistory(e.key === 'ArrowLeft' ? -1 : 1); }
+  else if ((e.key === 'n' || e.key === 'N') && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable && !document.querySelector('.veil:not([hidden])') && !$('newtop').hidden) { e.preventDefault(); $('newtop').click(); }
   else if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); if ($('shell').classList.contains('collapsed')) setCollapsed(false); setPane('tags'); $('q').focus(); }
 });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { if (dirty) save(); flushAct(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { if (dirty) save(); flushAct(); } else resync(); });
+window.addEventListener('online', resync);
+window.addEventListener('offline', () => { fresh = false; renderSync(); });
 window.addEventListener('pagehide', () => { if (dirty) save(); flushAct(); });
 window.addEventListener('hashchange', () => { const m = location.hash.match(/^#n-([\w-]+)$/); if (m && (!current || current.id !== m[1]) && indexOf(m[1])) openNote(m[1]); });
 
@@ -3291,19 +3383,21 @@ applySettings(); setCollapsed(store.get('collapsed', false) && !isMobile()); set
   db.collection('notes').orderBy('updated', 'desc').limit(MAX).onSnapshot(snap => {
     live = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     if (live.length >= MAX) { clearTimeout(olderT); olderT = setTimeout(loadOlder, older.size ? 4000 : 0); } else if (older.size) older = new Map();
-    if (!snap.metadata.fromCache) { clearTimeout(loading); connected = true; $('quicksave').disabled = !$('quick').value.trim(); }
+    fresh = !snap.metadata.fromCache;
+    if (fresh) { clearTimeout(loading); connected = true; $('quicksave').disabled = !$('quick').value.trim(); flushDrafts(); }
+    renderSync();
     if (first && connected) { first = false; const m = location.hash.match(/^#n-([\w-]+)$/); if (m) pendingHash = m[1]; purgeOld(); }
     applyNotes();
     if (connected) ghApply();
-  }, e => { clearTimeout(loading); $('backup').textContent = 'Notes unavailable (' + errCode(e) + ')'; $('backup').classList.add('bad'); });
-  db.doc('meta/folders').onSnapshot(s => { if (s.exists) { const v = s.data() || {}; pins = Array.isArray(v.pinned) ? v.pinned : []; encFolders = Array.isArray(v.encrypted) ? v.encrypted : []; store.set('pins', pins); renderFolders(); } }, () => {});
-  db.doc('meta/github').onSnapshot(s => { ghMeta = s.exists ? s.data() : null; ghApply(); }, () => {});
+  }, e => { clearTimeout(loading); $('backup').textContent = 'Notes unavailable (' + errCode(e) + ')'; $('backup').classList.add('bad'); lerr('The notes list')(e); });
+  db.doc('meta/folders').onSnapshot(s => { if (s.exists) { const v = s.data() || {}; pins = Array.isArray(v.pinned) ? v.pinned : []; encFolders = Array.isArray(v.encrypted) ? v.encrypted : []; store.set('pins', pins); renderFolders(); } }, e => syncLog('meta/folders listener stopped', e));
+  db.doc('meta/github').onSnapshot(s => { ghMeta = s.exists ? s.data() : null; ghApply(); }, e => syncLog('meta/github listener stopped', e));
   db.doc('meta/ghapplied').onSnapshot(s => { ghApplied = s.exists ? (s.data() || {}).stamp || null : null; ghApply(); }, () => { ghApplied = null; });
-  db.doc('meta/githubprefs').onSnapshot(s => { ghPrefs = s.exists ? s.data() || {} : {}; }, () => {});
-  db.doc('meta/ideas').onSnapshot(s => { ideas = s.exists ? s.data() : null; renderIdeas(); }, () => {});
-  db.doc('meta/vault').onSnapshot(s => { vault = s.exists ? s.data() : null; renderLock(); }, () => {});
-  db.doc('meta/backup').onSnapshot(s => { backup = s.exists ? s.data() : null; renderFoot(); }, () => {});
-  db.doc('meta/settings').onSnapshot(s => { if (s.exists) { const v = s.data(); settings = { ...settings, theme: v.theme || settings.theme, font: v.font || settings.font, day: v.day || v.palette || settings.day, night: v.night || v.palette || settings.night, size: v.size || settings.size, model: v.model || settings.model, factModel: v.factModel || settings.factModel, budget: v.budget || settings.budget, confirmEnc: v.confirmEnc !== false }; store.set('settings', settings); applySettings(); } }, () => {});
+  db.doc('meta/githubprefs').onSnapshot(s => { ghPrefs = s.exists ? s.data() || {} : {}; }, e => syncLog('meta/githubprefs listener stopped', e));
+  db.doc('meta/ideas').onSnapshot(s => { ideas = s.exists ? s.data() : null; renderIdeas(); }, e => syncLog('meta/ideas listener stopped', e));
+  db.doc('meta/vault').onSnapshot(s => { vault = s.exists ? s.data() : null; renderLock(); }, e => syncLog('meta/vault listener stopped', e));
+  db.doc('meta/backup').onSnapshot(s => { backup = s.exists ? s.data() : null; renderFoot(); }, e => syncLog('meta/backup listener stopped', e));
+  db.doc('meta/settings').onSnapshot(s => { if (s.exists) { const v = s.data(); settings = { ...settings, theme: v.theme || settings.theme, font: v.font || settings.font, day: v.day || v.palette || settings.day, night: v.night || v.palette || settings.night, size: v.size || settings.size, model: v.model || settings.model, factModel: v.factModel || settings.factModel, budget: v.budget || settings.budget, confirmEnc: v.confirmEnc !== false }; store.set('settings', settings); applySettings(); } }, e => syncLog('meta/settings listener stopped', e));
 })();
 }
 /* Quicker tooltips: the browser's own title tooltip has a fixed delay the page cannot change, so the page draws its own after 300 ms (at once when moving between buttons) */
