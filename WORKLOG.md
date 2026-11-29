@@ -1,5 +1,12 @@
 # Worklog
 
+## 2026-11-29: Research team portraits
+
+- Live page is version 89. The six agents in the Research team view show painted portraits in place of the SVG drawings. A cast entry may now carry `img`, the address of a square picture; `cast()` draws it over `art`, which still shows if the picture does not load. The L-space node keeps its drawing.
+- The pictures are six 512 px JPEGs stored as assets of the live page (`/_blob/<id>`), made on the home ComfyUI server. Files, prompts, seeds and asset ids: Google Drive, `Claude/2. Projects/Research Team/portraits/portraits.md`. `discworld-cast.js` beside it has the same `img` lines.
+- The repo page has no Research team view, so `page/claude-notes.html` is unchanged.
+- Not checked in a browser: the built-in browser is not signed in to claude.ai. Checked: the page script parses and `cast()` returns the image for all six.
+
 ## 2026-11-29: Repo page aligned with the live page (design review fixes and the sync fix)
 
 - `page/claude-notes.html` and the plugin's copy now carry both of today's live changes: the design review fixes (live version 87) and the sync fix (live version 88, applied with `tests/apply_sync_fix.py`). The repo page differs from the live page only where it did before: the "Claude Notes" name, the generic prompts and placeholders, the GitHub section showing only once repository notes exist, and the Research team view, which is on the live page only.
