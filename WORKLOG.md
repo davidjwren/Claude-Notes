@@ -1,5 +1,11 @@
 # Worklog
 
+## 2026-11-29: Sync fix for the Notes page
+- Root cause: the page saved whole notes without checking the saved version (last write wins), autosave ran over the conflict banner, a cached copy could replace fresh text, and listener errors were discarded.
+- Fix published to the live Notes artifact (version 88): check before save, keep both versions on a conflict ("conflicted copy"), sync status in the sidebar footer, re-read on return to foreground, offline drafts queued in the browser, sync log under `cn-synclog`.
+- `tests/`: two-device harness (`build.py`, `sync.test.html`) and the patch itself (`apply_sync_fix.py`). 9 cases pass on the patched page.
+- Open: `page/claude-notes.html` in this repo is well behind the live page and does not contain the fix; Help notes still describe the old conflict buttons; not verified on real devices.
+
 ## 2026-11-26: Owner's plugin reinstalled, three scheduled tasks
 
 - `personal/` (ignored by git) holds `build.py`, which builds `personal/notes.plugin`: the repo's `notes` skill with the owner's page link fixed in, plus the Vault import files taken from the previously installed copy. Uploaded on claude.ai → Plugins as "Notes" v0.2.0, replacing the 22 November upload. Rebuild and upload it again after any change to `plugin/skills/notes`.
