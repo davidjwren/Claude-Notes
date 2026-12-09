@@ -1,7 +1,7 @@
 /* Orwell mode, the page side. OW (above) finds the passages; here they are painted over the live editor with the CSS Custom
    Highlight API, which leaves the editor's own markup and caret arithmetic alone, and explained in #owpop.
    Kept on this device: cn-orwell (on or off), cn-owkeep (findings kept as they are, by note), cn-owwords (your own words to flag). */
-let owOn = store.get('orwell', false), owF = [], owShown = [], owPin = false, owT = 0, owLast = '', owCtl = null, owChk = null, owRw = null, owAnchor = null;
+let owOn = false, owF = [], owShown = [], owPin = false, owT = 0, owLast = '', owCtl = null, owChk = null, owRw = null, owAnchor = null;
 const owAI = {}; // Claude's findings by note id, held as quotes and found again in the text at each paint; gone on reload
 const OW_LABEL = { '': 'Cut it', ', ': 'Comma', '; ': 'Semicolon', '\n\n': 'Break here' };
 
@@ -75,8 +75,9 @@ async function owCheck() {
   } catch (err) { setSaved(aiError(err), true); }
   owChk = null; lab.textContent = 'Check with Claude'; orwellPaint();
 }
-{
-  const pv = $('pv'), pop = $('owpop'); let raf = 0;
+// Called once by the page, after the things it uses exist (this code may load from its own file, ahead of the page's script)
+function owInit() {
+  const pv = $('pv'), pop = $('owpop'); let raf = 0; owOn = store.get('orwell', false);
   $('owbtn').hidden = !liveOK || !window.Highlight;
   $('owbtn').addEventListener('click', () => { owOn = !owOn; store.set('orwell', owOn); if (owOn && !pvOn) $('pvbtn').click(); else orwellPaint(); });
   $('owai').addEventListener('click', owCheck);

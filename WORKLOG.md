@@ -1,6 +1,6 @@
 # Worklog
 
-## 2026-12-09: Orwell mode (repo page only, not yet on the live page)
+## 2026-12-09: Orwell mode (live version 91)
 
 - New in the editor's Tools menu: **Orwell mode**. It highlights passages in the live editor that break Orwell's rules, explains each in a popover (`#owpop`) on hover, tap or Ctrl/Cmd + ., and offers a swap, a cut, Rewrite with Claude, or Keep. A bar above the text (`#owbar`) shows the count, the five colours, My words and Check with Claude.
 - Source is in `orwell/`: `rules.js` (the instant rules, no page access), `ui.js` (painting, popover, Claude calls), `orwell.css`, and `apply.py`, the exact-match patch. `python3 orwell/apply.py <page>` adds it to a page, or refreshes the code and styles on a page that already has it. Edit the files in `orwell/`, never the block inside the page.
@@ -10,7 +10,9 @@
 - On this device only: `cn-orwell` (on or off), `cn-owkeep` (kept findings by note), `cn-owwords` (own words).
 - Tests: `node orwell/rules.test.js` (38 checks). In the browser against the stand-in database (`tests/build.py`, which now exposes `__t.orwell`): highlights, every popover action, undo, a stand-in Claude for Rewrite and Check, keyboard, light, dark and phone width; the 9 sync cases still pass.
 - Help note `basics.md`, both starter JSON files, README, the plugin's copy of the page and `dist/` updated.
-- Open: not on the live page (run `apply.py` on a fresh copy of it, then publish); never run against the real Claude or in Claude's frame; false ranges and topic drift are left to the Claude pass; the word lists are a first cut and will need tuning on real notes; no setting to turn single rules off.
+- Live page is version 91. The artifact tools cannot save the live page's HTML to disk, so the live page carries Orwell mode differently from the repo page: the code and styles are two files beside it, `orwell.js` and `orwell.css` (published with `publish_files`, version 90), and the page loads them and calls `owBoot({...})`, which hands over the page's names as getters (the page's script sits in a block, so a second file cannot see its `let` and `const`). Those page edits went in with `edit_version` (version 91). `python3 orwell/apply.py --external <page>` builds exactly that layout from a copy of the repo page, and it was tested in the browser before publishing. The repo page keeps everything inline. This is one more intentional difference between the twins.
+- To change Orwell mode on the live page: edit `orwell/`, run `apply.py --external` on a scratch copy of the repo page, test, then `publish_files` the two files in patch mode. The page itself does not change. The live page also gained a `claude:search` meta tag, as the artifact server now asks for one on any edit.
+- Open: nothing on the live page was checked in a browser (the built-in browser is not signed in to claude.ai); never run against the real Claude; the Help note in the live database does not mention Orwell mode; false ranges and topic drift are left to the Claude pass; the word lists are a first cut and will need tuning on real notes; no setting to turn single rules off.
 
 ## 2026-11-29: Research team portraits
 
