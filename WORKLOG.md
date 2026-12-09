@@ -1,5 +1,17 @@
 # Worklog
 
+## 2026-12-09: Orwell mode (repo page only, not yet on the live page)
+
+- New in the editor's Tools menu: **Orwell mode**. It highlights passages in the live editor that break Orwell's rules, explains each in a popover (`#owpop`) on hover, tap or Ctrl/Cmd + ., and offers a swap, a cut, Rewrite with Claude, or Keep. A bar above the text (`#owbar`) shows the count, the five colours, My words and Check with Claude.
+- Source is in `orwell/`: `rules.js` (the instant rules, no page access), `ui.js` (painting, popover, Claude calls), `orwell.css`, and `apply.py`, the exact-match patch. `python3 orwell/apply.py <page>` adds it to a page, or refreshes the code and styles on a page that already has it. Edit the files in `orwell/`, never the block inside the page.
+- 15 rules in five families: words (1 long word, 2 words to cut, 3 jargon, 4 AI vocabulary), effect (5 stale figure, 6 inflation, 7 written for effect, 8 chatbot wrapper), sentences (9 passive, 10 negative form, 11 long, 12 nested), paragraphs (13 split, 14 mechanical rhythm), barbarous (15, Claude only). The ruleset merges the essay's six rules with the Miles "Write - Orwell Humaniser Rules" v1.4 patterns, in generic wording; the KPMG voice and house mechanics are left out on purpose.
+- Highlights use the CSS Custom Highlight API over ranges in `#pv`, so `hl()` and the caret arithmetic are untouched. `liveSet` and `renderPv` call `orwellPaint()`; so does `aiAvailable`. Changes go through `liveChanged`, each as its own undo step.
+- Claude: Rewrite sends one sentence (the paragraph for rules 13 and 14) with edit-only constraints and shows the result for Use this or Discard. Check with Claude sends the note (first 40,000 characters) and gets quoted findings for rules 5, 6, 7, 10, 13 and 15; they are held in memory by quote and are gone on reload. Both go through `sample`, so the encrypted-note question applies. Tokens are logged as `orwell`.
+- On this device only: `cn-orwell` (on or off), `cn-owkeep` (kept findings by note), `cn-owwords` (own words).
+- Tests: `node orwell/rules.test.js` (38 checks). In the browser against the stand-in database (`tests/build.py`, which now exposes `__t.orwell`): highlights, every popover action, undo, a stand-in Claude for Rewrite and Check, keyboard, light, dark and phone width; the 9 sync cases still pass.
+- Help note `basics.md`, both starter JSON files, README, the plugin's copy of the page and `dist/` updated.
+- Open: not on the live page (run `apply.py` on a fresh copy of it, then publish); never run against the real Claude or in Claude's frame; false ranges and topic drift are left to the Claude pass; the word lists are a first cut and will need tuning on real notes; no setting to turn single rules off.
+
 ## 2026-11-29: Research team portraits
 
 - Live page is version 89. The six agents in the Research team view show painted portraits in place of the SVG drawings. A cast entry may now carry `img`, the address of a square picture; `cast()` draws it over `art`, which still shows if the picture does not load. The L-space node keeps its drawing.

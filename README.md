@@ -30,6 +30,7 @@ Claude Notes addresses two problems:
 
 **Writing and organising**
 - Markdown notes that save as you type, with a formatted editing mode (on by default), tables, task lists and code blocks.
+- **Orwell mode** for editing: highlights what breaks Orwell's rules for plain English (and the marks of machine writing), with a swap, a cut or a rewrite by Claude on each passage.
 - **Focus mode** for writing: just the title and text, the lines away from the cursor faded back (Ctrl or Cmd + Shift + F).
 - Quick note box at the top of the sidebar: the first line becomes the title.
 - Tags become nested folders (`Work/Projects/Atlas`, up to four levels); a note can sit in several folders. Rename, move and pin folders; drag and drop on desktop.

@@ -61,6 +61,7 @@ hook = "async function flush() { if (dirty) await save(); while (saving) await s
 assert page.count(hook) == 1, 'the page no longer has the flush() line the test hook is attached to'
 page = page.replace(hook, hook + """
 window.__t = { openNote, save, onEdit, setMode, newNote, flush, tickTask, $, resync: typeof resync === 'function' ? resync : () => {},
+  orwell: typeof OW === 'undefined' ? null : { OW, owAI, aiAvailable, get on() { return owOn; }, get found() { return owF; } },
   state: () => ({ connected, dirty, mode, id: current && current.id, titles: notes.map(n => n.title), body: $('body').value, saved: $('saved').textContent,
     conflict: !$('conflict').hidden, sync: ($('sync') || {}).textContent || '' }) };""")
 i = page.index('<script')

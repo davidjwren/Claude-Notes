@@ -1,0 +1,11 @@
+/* Orwell mode: one tint for each family of rules, readable on the light and the dark page */
+::highlight(ow-s){background-color:rgba(70,130,220,.28)}::highlight(ow-p){background-color:rgba(40,160,110,.4)}::highlight(ow-w){background-color:rgba(235,180,20,.42)}::highlight(ow-f){background-color:rgba(165,95,220,.34)}::highlight(ow-b){background-color:rgba(225,60,50,.3)}
+.owdot{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}.owdot.s{background:rgb(70,130,220)}.owdot.p{background:rgb(40,160,110)}.owdot.w{background:rgb(235,180,20)}.owdot.f{background:rgb(165,95,220)}.owdot.b{background:rgb(225,60,50)}
+.owbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:0 0 10px;font-size:calc(12.5px + var(--fd));color:var(--quiet)}.owbar .grow{flex:1}.owbar .btn{height:30px;padding:0 10px}#owcount{color:var(--ink);font-weight:600}
+body.focus .owbar{display:none}
+.owpop{position:fixed;z-index:20;width:min(340px,calc(100vw - 16px));max-height:min(60vh,420px);overflow:auto;padding:12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);box-shadow:0 8px 28px rgba(0,0,0,.22);font-size:calc(13px + var(--fd))}
+.owsec+.owsec{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}.owh{font-weight:600}.owwhy{margin:4px 0 8px;color:var(--quiet);line-height:1.45}
+.owopts{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.owpop .chip.owopt{border-color:var(--slate);color:var(--ink)}.owwait{color:var(--quiet)}
+.owtext{flex:1 0 100%;margin-bottom:2px;padding:8px 10px;border-radius:6px;background:var(--side);color:var(--ink);line-height:1.5;white-space:pre-wrap}
+@media(pointer:coarse){.owpop .chip{height:38px;padding:0 14px}}
+@starting-style{.owpop{opacity:0}}.owpop{transition:opacity .12s}@media(prefers-reduced-motion:reduce){.owpop{transition:none}}
