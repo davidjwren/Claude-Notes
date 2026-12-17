@@ -211,6 +211,10 @@ claude-notes/
 │   └── skills/
 │       ├── notes/                 the /notes skill: SKILL.md, references, scripts
 │       └── notes-setup/           publishes the page and adds the starter notes
+├── RESTORE.md                     how to restore the notes, with or without Claude
+├── live/                          snapshot of the owner's live page and its scheduled-task prompts
+├── tools/
+│   └── backup_to_markdown.py      nightly backup to Markdown files and an import file
 ├── page/
 │   └── claude-notes.html          the notes page (one self-contained HTML file)
 ├── starter/

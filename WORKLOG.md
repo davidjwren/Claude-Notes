@@ -1,5 +1,13 @@
 # Worklog
 
+## 2026-12-17: Portability and restore
+
+- `live/`: snapshot of the owner's live page (version `1796851545-c0d3`, published 9 Dec 2026) with `orwell.js` and `orwell.css`, which were not in the repository. The live page also has the Research team view; `page/claude-notes.html` stays the generic page.
+- `live/scheduled-tasks/`: the "Claude Notes nightly" and "GitHub sync for Claude Notes" prompts, exported verbatim from Claude. `ghsync-scheduled.py` matches the sha256 the sync prompt checks (`ece09b5d…`); it differs from `plugin/skills/notes/scripts/ghsync.py`.
+- `tools/backup_to_markdown.py`: turns a nightly backup (or a Download all file) into one Markdown file per note, `_index.csv`, `_other-collections.json`, and `_claude-notes-import.json` in the format Settings, Import reads. Tested on the 17 Dec 2026 backup: 404 notes.
+- Found: the Import box says it takes "a nightly backup", but `importFile` reads only a top-level `notes` array, while the nightly task writes `collections.notes` and `collections.bodies` maps. A nightly backup must go through `tools/backup_to_markdown.py` first. Open: teach `importFile` to read the `collections` form.
+- `RESTORE.md`: where everything lives and how to restore with or without Claude.
+
 ## 2026-11-29: Research team portraits
 
 - Live page is version 89. The six agents in the Research team view show painted portraits in place of the SVG drawings. A cast entry may now carry `img`, the address of a square picture; `cast()` draws it over `art`, which still shows if the picture does not load. The L-space node keeps its drawing.
