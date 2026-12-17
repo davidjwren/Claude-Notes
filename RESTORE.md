@@ -10,7 +10,7 @@ What to do if the notes page, the Claude account, or Claude itself is unavailabl
 | Research team records, activity, settings | Same database (collections `research`, `researchdocs`, `changes`, `checks`, `agents`, `activity`, `meta`, `trash`) | Same nightly backup file |
 | The owner's live page | The artifact (slug `592f8866-d64b-4903-b00a-02ec75e4c5a3`) | `live/` in this repository: `index.html`, `orwell.js`, `orwell.css`, snapshot of 17 Dec 2026 (live version `1796851545-c0d3`) |
 | The generic, shareable page | `page/claude-notes.html` | This repository |
-| Research team portraits | Assets of the live page (`/_blob/<id>`) | Google Drive `Claude/2. Projects/Research Team/portraits/` |
+| Research team portraits | Assets of the live page (`/_blob/<id>`) | Google Drive `Claude/2. Projects/N. Notes/Research Team/portraits/` |
 | Scheduled-task prompts | Claude scheduled tasks | `live/scheduled-tasks/` (Notes tasks) and Google Drive `Claude/0. About Me/Claude Platform/Scheduled tasks/` (all tasks) |
 | The /notes skill | Claude account (plugin "Notes") | `plugin/skills/notes/`; the owner's build script is in `personal/` (not in git) and a copy is in Drive `Claude/0. About Me/Claude Platform/` |
 
